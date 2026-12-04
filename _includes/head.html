@@ -155,11 +155,11 @@
         display: block !important;
       }
     </style>
-  <script>
+<script>
   (function () {
     function init() {
-      // 只认文章页。/archives/、/tags/、/categories/ 也是 main > article.px-1，
-      // 光看那个选择器会误判；.post-tail-wrapper 只有文章页才有。
+      /* 只认文章页。/archives/、/tags/、/categories/ 也是 main > article.px-1，
+         光看那个选择器会误判；.post-tail-wrapper 只有文章页才有。 */
       var article = document.querySelector('main > article.px-1');
       if (!article || !article.querySelector('.post-tail-wrapper')) return;
 
@@ -169,7 +169,7 @@
       var bar = document.createElement('div');
       bar.id = 'read-progress';
       bar.setAttribute('aria-hidden', 'true');
-      topbar.appendChild(bar);              // 挂在顶栏里，压在分隔线上
+      topbar.appendChild(bar);
 
       var ticking = false;
 
@@ -177,7 +177,7 @@
         var r = article.getBoundingClientRect();
         var total = r.height - window.innerHeight;
 
-        // 不到一屏的文章没有"读了多少"这回事，保持 0
+        /* 不到一屏的文章没有"读了多少"这回事，保持 0 */
         var done = total > 0
           ? Math.min(Math.max(-r.top / total, 0), 1)
           : 0;
@@ -204,5 +204,6 @@
     }
   })();
 </script>
+
 
 </head>
