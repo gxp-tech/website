@@ -155,4 +155,54 @@
         display: block !important;
       }
     </style>
+  <script>
+  (function () {
+    function init() {
+      // 只认文章页。/archives/、/tags/、/categories/ 也是 main > article.px-1，
+      // 光看那个选择器会误判；.post-tail-wrapper 只有文章页才有。
+      var article = document.querySelector('main > article.px-1');
+      if (!article || !article.querySelector('.post-tail-wrapper')) return;
+
+      var topbar = document.getElementById('topbar-wrapper');
+      if (!topbar) return;
+
+      var bar = document.createElement('div');
+      bar.id = 'read-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      topbar.appendChild(bar);              // 挂在顶栏里，压在分隔线上
+
+      var ticking = false;
+
+      function measure() {
+        var r = article.getBoundingClientRect();
+        var total = r.height - window.innerHeight;
+
+        // 不到一屏的文章没有"读了多少"这回事，保持 0
+        var done = total > 0
+          ? Math.min(Math.max(-r.top / total, 0), 1)
+          : 0;
+
+        bar.style.transform = 'scaleX(' + done + ')';
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(measure);
+      }
+
+      measure();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
 </head>
