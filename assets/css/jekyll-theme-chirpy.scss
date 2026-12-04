@@ -120,3 +120,37 @@ footer {
 .panel-heading {
   margin-bottom: 10px;
 }
+/* ================================================================
+   阅读进度条 · 画在顶栏那条 1px 分隔线上
+
+   原理：不新增一条独立的线，而是把进度条作为 #topbar-wrapper 的
+   绝对定位子元素，bottom:-1px / height:1px 精确压在你原有的
+   border-bottom 上。0% 时看不见，100% 时那条灰线整条变黑。
+
+   前置条件：文件里已有 #topbar-wrapper{position:sticky;top:0}
+   （"头部组件吸顶显示"那一段），这里不重复声明。
+   ================================================================ */
+
+#read-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;              /* 压住父元素的 border-bottom */
+  height: 1px;               /* 与分隔线同高；想更粗就改这里 */
+  background: #000;          /* 黑色 */
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 3;                /* 高于父元素的 border 绘制层级 */
+}
+
+/* 深色模式下纯黑看不见（顶栏底色 #1b1b1e），换成浅色。
+   不需要深色适配就把这一块整段删掉。 */
+[data-mode="dark"] #read-progress {
+  background: #e8e8e8;
+}
+
+/* 想更明显：取消下面这行的注释（height 和 bottom 必须同时改） */
+/* #read-progress { height: 2px; bottom: -2px; } */
+
