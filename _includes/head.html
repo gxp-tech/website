@@ -92,8 +92,14 @@
   <!-- Web Font -->
   <link rel="stylesheet" href="{{ site.data.origin[type].webfonts | relative_url }}">
 
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="{{ site.data.origin[type].fontawesome.css | relative_url }}">
+  <!-- Font Awesome Icons
+       Pinned to v6 on purpose.  The Chirpy includes copied into this repo (sidebar,
+       topbar, paginator, refactor-content, search) still use the v5 shorthands
+       `fas` / `far` / `fab`, and Font Awesome 7 dropped them in favour of
+       `fa-solid` / `fa-regular` / `fa-brands` - with the theme's unpinned link
+       (Chirpy 7.6 now points at @7) every icon renders as nothing.  v6 accepts both
+       spellings, so this keeps the old markup working while the theme catches up. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/css/all.min.css">
 
   <!-- 3rd-party Dependencies -->
 
