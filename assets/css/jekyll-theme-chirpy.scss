@@ -145,10 +145,10 @@ footer {
   z-index: 3;                /* 高于父元素的 border 绘制层级 */
 }
 
-/* 深色模式下纯黑看不见（顶栏底色 #1b1b1e），换成浅色。
+/* 深色模式下纯黑看不见（顶栏底色 #1b1b1e），换成白色。
    不需要深色适配就把这一块整段删掉。 */
 [data-mode="dark"] #read-progress {
-  background: #e8e8e8;
+  background: #fff;
 }
 
 /* 想更明显：取消下面这行的注释（height 和 bottom 必须同时改） */
