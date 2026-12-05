@@ -908,45 +908,48 @@ document.head.appendChild(boot);
 </script>
 <script id="hl-intro">
 (function () {
-  /* [delay ms, action, x, y, buttons?] - x/y in viewBox units, 400 x 320 */
+  /* [delay ms, action, x, y, buttons?] - x/y in viewBox units, 400 x 320.  Every delay is
+     now twice the first pass: long enough to be read as a gesture, still over before a
+     reader who means to use the plate has finished reaching for it. */
   var PLANS = {
     /* press anywhere: the blowhole spouts while the finger is down, closes on release */
-    whale: [[170, "down", 200, 172], [520, "up", 200, 172], [260, "leave"]],
+    whale: [[340, "down", 200, 172], [1040, "up", 200, 172], [520, "leave"]],
     /* press: the wings drop into a beat; let go and they settle */
-    dragonfly: [[170, "down", 196, 150], [660, "up", 196, 150], [240, "leave"]],
+    dragonfly: [[340, "down", 196, 150], [1320, "up", 196, 150], [480, "leave"]],
     /* a tap is a gust: down and up inside 4 px, so the dandelion reads it as a knock */
-    dandelion: [[170, "down", 200, 168], [70, "up", 200, 168], [420, "leave", 200, 168]],
+    dandelion: [[340, "down", 200, 168], [140, "up", 200, 168], [840, "leave", 200, 168]],
     /* hover: the propeller spins up; leaving lets it coast down */
-    airplane: [[150, "move", 200, 166], [950, "leave"]],
+    airplane: [[300, "move", 200, 166], [1900, "leave"]],
     /* a drag on empty rack turns the whole frame +10 deg, back through -10 to rest,
        then three bells are struck low to high */
     bianzhong: [
-      [150, "down", 40, 292], [90, "move", 54.5, 292, 1], [120, "move", 25.5, 292, 1], [120, "move", 40, 292, 1], [70, "up", 40, 292],
-      [240, "down", 94, 196], [90, "up", 94, 196],
-      [130, "down", 200, 193], [90, "up", 200, 193],
-      [130, "down", 266, 136], [90, "up", 266, 136], [220, "leave"]
+      [300, "down", 40, 292], [180, "move", 54.5, 292, 1], [240, "move", 25.5, 292, 1], [240, "move", 40, 292, 1], [140, "up", 40, 292],
+      [480, "down", 94, 196], [180, "up", 94, 196],
+      [260, "down", 200, 193], [180, "up", 200, 193],
+      [260, "down", 266, 136], [180, "up", 266, 136], [440, "leave"]
     ],
     /* two strikes, snare then floor tom */
     drums: [
-      [150, "down", 155, 161], [80, "up", 155, 161],
-      [190, "down", 268, 187], [80, "up", 268, 187], [240, "leave"]
+      [300, "down", 155, 161], [160, "up", 155, 161],
+      [380, "down", 268, 187], [160, "up", 268, 187], [480, "leave"]
     ],
     /* four keys, low to high, each held just long enough for the key to dip */
     piano: [
-      [150, "down", 91, 187], [90, "up", 91, 187],
-      [70, "down", 150, 187], [90, "up", 150, 187],
-      [70, "down", 210, 187], [90, "up", 210, 187],
-      [70, "down", 270, 187], [90, "up", 270, 187], [240, "leave"]
+      [300, "down", 91, 187], [180, "up", 91, 187],
+      [140, "down", 150, 187], [180, "up", 150, 187],
+      [140, "down", 210, 187], [180, "up", 210, 187],
+      [140, "down", 270, 187], [180, "up", 270, 187], [480, "leave"]
     ],
     /* crossing in from outside spins the layer under the pointer a quarter; the hover
        then keeps a slice lit until the pointer leaves */
-    "puzzle-cube": [[150, "move", 30, 300], [110, "move", 150, 110], [820, "leave"]]
+    "puzzle-cube": [[300, "move", 30, 300], [220, "move", 150, 110], [1640, "leave"]]
   };
-  var plan = null;
   if (/[?&]intro=0\b/.test(location.search)) return;
   try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
 
-  var stage = null, i = 0, timer = 0, pressed = false, over = false;
+  var stage = null, plan = null;
+  var i = 0, timer = 0, pressed = false, hovered = false, playing = false;
+  var onScreen = false, armed = true;   /* armed: this visit to the screen may still greet */
 
   function at(x, y) {
     var r = stage.getBoundingClientRect();
@@ -968,45 +971,97 @@ document.head.appendChild(boot);
       buttons: buttons || 0
     }));
   }
-  function stop() {
-    if (over) return;
-    over = true;
-    clearTimeout(timer);
-    if (pressed && stage) { pressed = false; send("pointerup", 200, 160, 0); }
-  }
-  function guard(e) { if (e.isTrusted) stop(); }
 
-  /* registered up front: a hand that arrives before the plate is in view skips the
-     greeting altogether */
+  /* Put the plate back at rest and drop whatever is queued.  The same routine serves two
+     callers - a real hand, and the frame sliding out of the viewport - because both mean
+     the greeting is over: no key may stay held, no propeller spinning, while nobody is
+     looking.  The plate is left exactly as a fresh visitor would find it, so the next
+     visit can greet again from the same starting point. */
+  function park() {
+    if (timer) { clearTimeout(timer); timer = 0; }
+    if (stage) {
+      if (pressed) { pressed = false; send("pointerup", 200, 160, 0); }
+      if (hovered) { hovered = false; send("pointerleave", 200, 160, 0); }
+    }
+    i = 0;
+    playing = false;
+  }
+
+  /* A real input outranks the greeting: it stops at once and the rest of this visit is
+     left alone.  Scrolling the frame away and back re-arms it, so the plate greets every
+     time it comes into view - unless the reader has already taken hold of it. */
+  function guard(e) {
+    if (!e.isTrusted) return;
+    armed = false;
+    park();
+  }
   window.addEventListener("pointermove", guard, true);
   window.addEventListener("pointerdown", guard, true);
   window.addEventListener("wheel", guard, true);
   window.addEventListener("keydown", guard, true);
   window.addEventListener("touchstart", guard, true);
 
+  function start() {
+    if (playing || !plan || !stage) return;
+    playing = true; i = 0; pressed = false; hovered = false;
+    timer = setTimeout(function () { timer = 0; if (playing) step(); }, 440);
+  }
+
   function step() {
-    if (over || i >= plan.length) return;
+    if (!playing) return;
+    if (i >= plan.length) { playing = false; return; }
     var s = plan[i++];
     timer = setTimeout(function () {
-      if (over) return;
-      if (s[1] === "down") { pressed = true; send("pointerdown", s[2], s[3], 1); }
+      timer = 0;
+      if (!playing) return;
+      if (s[1] === "down") { pressed = true; hovered = true; send("pointerdown", s[2], s[3], 1); }
       else if (s[1] === "up") { pressed = false; send("pointerup", s[2], s[3], 0); }
-      else if (s[1] === "move") send("pointermove", s[2], s[3], s[4] || 0);
-      else if (s[1] === "leave") send("pointerleave", s[2] || 200, s[3] || 160, 0);
+      else if (s[1] === "move") { hovered = true; send("pointermove", s[2], s[3], s[4] || 0); }
+      else if (s[1] === "leave") { pressed = false; hovered = false; send("pointerleave", s[2] || 200, s[3] || 160, 0); }
       step();
     }, s[0]);
   }
 
-  /* the frame mounts when the post scrolls it near, but "near" can be three thousand
-     pixels early: start when the frame is really on screen, not when it loaded */
-  function inView() {
+  /* entering the viewport plays; leaving it winds the plate back and re-arms the next
+     entrance.  Entering twice without leaving (a resize, a nudge) is not an entrance. */
+  function enter(v) {
+    if (v === onScreen) return;
+    onScreen = v;
+    if (v) { if (armed) start(); }
+    else { park(); armed = true; }
+  }
+
+  /* How much of the frame is really in the parent's viewport.  A lazy frame loads
+     thousands of pixels early, so "loaded" says nothing about being seen. */
+  function visible() {
     var fe = null;
     try { fe = window.frameElement; } catch (e) {}
-    if (!fe) return true;
+    if (!fe) return true;    /* not framed: the page itself is the window */
     var r = fe.getBoundingClientRect();
     var h = (window.parent && window.parent.innerHeight) || 0;
-    return r.bottom > 0 && r.top < h * 0.92;
+    var shown = Math.min(r.bottom, h) - Math.max(r.top, 0);
+    return shown >= Math.min(80, r.height * 0.5);
   }
+
+  /* Watched from the parent's side where that is allowed: its observer sees the frame
+     slide without asking for a single layout, which matters with eight frames on one
+     post and a reader scrolling past all of them.  A foreign parent falls back to a
+     slow poll. */
+  (function watch() {
+    var p = null, fe = null;
+    try { p = window.parent; fe = window.frameElement; } catch (e) {}
+    if (p && fe && p !== window && p.IntersectionObserver) {
+      try {
+        var io = new p.IntersectionObserver(function (es) {
+          var e = es[es.length - 1];
+          enter(e.isIntersecting && e.intersectionRatio >= 0.3);
+        }, { threshold: [0, 0.3] });
+        io.observe(fe);
+        return;
+      } catch (e) {}
+    }
+    setInterval(function () { enter(visible()); }, 260);
+  })();
 
   /* the stage does not exist until the figure's own script mounts it and the bench
      stamps data-hairline on it, which is after this file has parsed - so the plate is
@@ -1014,18 +1069,14 @@ document.head.appendChild(boot);
      script never arrives must not keep a timer alive for the life of the post. */
   var ticks = 0;
   var wait = setInterval(function () {
-    if (over || ++ticks > 170) { clearInterval(wait); return; }
-    if (!stage) {
-      stage = document.querySelector("[data-hairline]");
-      if (!stage) return;
-      plan = PLANS[stage.getAttribute("data-hairline")];
-      if (!plan) { clearInterval(wait); return; }
-      if (!window.hairline || !window.hairline.figure) return;
-    }
-    if (!inView()) return;
+    if (++ticks > 170) { clearInterval(wait); return; }
+    if (!stage) stage = document.querySelector("[data-hairline]");
+    if (!stage) return;
+    plan = PLANS[stage.getAttribute("data-hairline")];
+    if (!plan) { clearInterval(wait); return; }
     if (!window.hairline || !window.hairline.figure) return;
     clearInterval(wait);
-    timer = setTimeout(function () { if (!over) step(); }, 220);
+    if (onScreen && armed) start();
   }, 180);
 })();
 </script>
