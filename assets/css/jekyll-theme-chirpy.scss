@@ -146,8 +146,10 @@ footer {
 }
 
 /* 深色模式下纯黑看不见（顶栏底色 #1b1b1e），换成白色。
-   不需要深色适配就把这一块整段删掉。 */
-[data-mode="dark"] #read-progress {
+   Chirpy 7 把主题记在 <html data-bs-theme="dark"> 上（老版本用 data-mode），
+   两个都写上，换主题版本也不会失效。不需要深色适配就把这一块整段删掉。 */
+[data-mode="dark"] #read-progress,
+[data-bs-theme="dark"] #read-progress {
   background: #fff;
 }
 
