@@ -896,7 +896,7 @@ const chosen = KNOWN.includes(pick) ? pick : "dragonfly";
 const FIGURES = (window.__HL_FIGURES__ = {});
 /* body hash per figure, so a fixed figure arrives even when the CDN's ten-minute
    cache still holds the old script */
-const VER = {"whale":"b6409d70","dandelion":"60638ba7","airplane":"a760f7f7","dragonfly":"2a71be65","bianzhong":"fc2b6db9","drums":"742bc824","piano":"7b23449c","puzzle-cube":"f79011fd"};
+const VER = {"whale":"aa087537","dandelion":"60638ba7","airplane":"a760f7f7","dragonfly":"2a71be65","bianzhong":"fc2b6db9","drums":"742bc824","piano":"7b23449c","puzzle-cube":"f79011fd"};
 const boot = document.createElement("script");
 boot.src = "figures/" + chosen + ".js?v=" + (VER[chosen] || "0");
 boot.onerror = () => {
@@ -905,6 +905,129 @@ boot.onerror = () => {
 };
 boot.onload = () => (FIGURES[chosen] || FIGURES["dragonfly"] || (() => {}))();
 document.head.appendChild(boot);
+</script>
+<script id="hl-intro">
+(function () {
+  /* [delay ms, action, x, y, buttons?] - x/y in viewBox units, 400 x 320 */
+  var PLANS = {
+    /* press anywhere: the blowhole spouts while the finger is down, closes on release */
+    whale: [[170, "down", 200, 172], [520, "up", 200, 172], [260, "leave"]],
+    /* press: the wings drop into a beat; let go and they settle */
+    dragonfly: [[170, "down", 196, 150], [660, "up", 196, 150], [240, "leave"]],
+    /* a tap is a gust: down and up inside 4 px, so the dandelion reads it as a knock */
+    dandelion: [[170, "down", 200, 168], [70, "up", 200, 168], [420, "leave", 200, 168]],
+    /* hover: the propeller spins up; leaving lets it coast down */
+    airplane: [[150, "move", 200, 166], [950, "leave"]],
+    /* a drag on empty rack turns the whole frame +10 deg, back through -10 to rest,
+       then three bells are struck low to high */
+    bianzhong: [
+      [150, "down", 40, 292], [90, "move", 54.5, 292, 1], [120, "move", 25.5, 292, 1], [120, "move", 40, 292, 1], [70, "up", 40, 292],
+      [240, "down", 94, 196], [90, "up", 94, 196],
+      [130, "down", 200, 193], [90, "up", 200, 193],
+      [130, "down", 266, 136], [90, "up", 266, 136], [220, "leave"]
+    ],
+    /* two strikes, snare then floor tom */
+    drums: [
+      [150, "down", 155, 161], [80, "up", 155, 161],
+      [190, "down", 268, 187], [80, "up", 268, 187], [240, "leave"]
+    ],
+    /* four keys, low to high, each held just long enough for the key to dip */
+    piano: [
+      [150, "down", 91, 187], [90, "up", 91, 187],
+      [70, "down", 150, 187], [90, "up", 150, 187],
+      [70, "down", 210, 187], [90, "up", 210, 187],
+      [70, "down", 270, 187], [90, "up", 270, 187], [240, "leave"]
+    ],
+    /* crossing in from outside spins the layer under the pointer a quarter; the hover
+       then keeps a slice lit until the pointer leaves */
+    "puzzle-cube": [[150, "move", 30, 300], [110, "move", 150, 110], [820, "leave"]]
+  };
+  var plan = null;
+  if (/[?&]intro=0\b/.test(location.search)) return;
+  try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+
+  var stage = null, i = 0, timer = 0, pressed = false, over = false;
+
+  function at(x, y) {
+    var r = stage.getBoundingClientRect();
+    return [r.left + x / 400 * r.width, r.top + y / 320 * r.height];
+  }
+  function send(type, x, y, buttons) {
+    var c = at(x, y);
+    stage.dispatchEvent(new PointerEvent(type, {
+      bubbles: type !== "pointerleave",
+      cancelable: true,
+      composed: true,
+      view: window,
+      pointerId: 1,
+      pointerType: "mouse",
+      isPrimary: true,
+      clientX: c[0],
+      clientY: c[1],
+      button: type === "pointermove" ? -1 : 0,
+      buttons: buttons || 0
+    }));
+  }
+  function stop() {
+    if (over) return;
+    over = true;
+    clearTimeout(timer);
+    if (pressed && stage) { pressed = false; send("pointerup", 200, 160, 0); }
+  }
+  function guard(e) { if (e.isTrusted) stop(); }
+
+  /* registered up front: a hand that arrives before the plate is in view skips the
+     greeting altogether */
+  window.addEventListener("pointermove", guard, true);
+  window.addEventListener("pointerdown", guard, true);
+  window.addEventListener("wheel", guard, true);
+  window.addEventListener("keydown", guard, true);
+  window.addEventListener("touchstart", guard, true);
+
+  function step() {
+    if (over || i >= plan.length) return;
+    var s = plan[i++];
+    timer = setTimeout(function () {
+      if (over) return;
+      if (s[1] === "down") { pressed = true; send("pointerdown", s[2], s[3], 1); }
+      else if (s[1] === "up") { pressed = false; send("pointerup", s[2], s[3], 0); }
+      else if (s[1] === "move") send("pointermove", s[2], s[3], s[4] || 0);
+      else if (s[1] === "leave") send("pointerleave", s[2] || 200, s[3] || 160, 0);
+      step();
+    }, s[0]);
+  }
+
+  /* the frame mounts when the post scrolls it near, but "near" can be three thousand
+     pixels early: start when the frame is really on screen, not when it loaded */
+  function inView() {
+    var fe = null;
+    try { fe = window.frameElement; } catch (e) {}
+    if (!fe) return true;
+    var r = fe.getBoundingClientRect();
+    var h = (window.parent && window.parent.innerHeight) || 0;
+    return r.bottom > 0 && r.top < h * 0.92;
+  }
+
+  /* the stage does not exist until the figure's own script mounts it and the bench
+     stamps data-hairline on it, which is after this file has parsed - so the plate is
+     looked for each tick, not once here.  The tick count is a deadline: a frame whose
+     script never arrives must not keep a timer alive for the life of the post. */
+  var ticks = 0;
+  var wait = setInterval(function () {
+    if (over || ++ticks > 170) { clearInterval(wait); return; }
+    if (!stage) {
+      stage = document.querySelector("[data-hairline]");
+      if (!stage) return;
+      plan = PLANS[stage.getAttribute("data-hairline")];
+      if (!plan) { clearInterval(wait); return; }
+      if (!window.hairline || !window.hairline.figure) return;
+    }
+    if (!inView()) return;
+    if (!window.hairline || !window.hairline.figure) return;
+    clearInterval(wait);
+    timer = setTimeout(function () { if (!over) step(); }, 220);
+  }, 180);
+})();
 </script>
 </body>
 </html>
