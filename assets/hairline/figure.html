@@ -1002,7 +1002,7 @@ document.head.appendChild(boot);
   window.addEventListener("touchstart", guard, true);
 
   function start() {
-    if (playing || !plan || !stage) return;
+    if (playing || !plate()) return;
     playing = true; i = 0; pressed = false; hovered = false;
     timer = setTimeout(function () { timer = 0; if (playing) step(); }, 440);
   }
@@ -1089,21 +1089,25 @@ document.head.appendChild(boot);
     setInterval(tick, 260);
   })();
 
-  /* the stage does not exist until the figure's own script mounts it and the bench
-     stamps data-hairline on it, which is after this file has parsed - so the plate is
-     looked for each tick, not once here.  The tick count is a deadline: a frame whose
-     script never arrives must not keep a timer alive for the life of the post. */
-  var ticks = 0;
-  var wait = setInterval(function () {
-    if (++ticks > 170) { clearInterval(wait); return; }
+  /* The stage does not exist until the figure's own script mounts it, and the bench
+     stamps data-hairline then - which can be a long wait behind a lazy frame.  So the
+     plate is resolved on demand rather than once: any tick that arrives after the
+     figure is up will find it, however late that is. */
+  function plate() {
     if (!stage) stage = document.querySelector("[data-hairline]");
-    if (!stage) return;
-    plan = PLANS[stage.getAttribute("data-hairline")];
-    if (!plan) { clearInterval(wait); return; }
-    if (!window.hairline || !window.hairline.figure) return;
+    if (!stage) return false;
+    if (!window.hairline || !window.hairline.figure) return false;
+    if (!plan) plan = PLANS[stage.getAttribute("data-hairline")];
+    return !!plan;
+  }
+
+  var waited = 0;
+  var wait = setInterval(function () {
+    if (playing || ++waited > 800) { clearInterval(wait); return; }
+    if (!plate()) return;
     clearInterval(wait);
     if (onScreen && armed) start();
-  }, 180);
+  }, 300);
 })();
 </script>
 </body>
