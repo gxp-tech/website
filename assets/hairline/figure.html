@@ -1022,8 +1022,28 @@ document.head.appendChild(boot);
     }, s[0]);
   }
 
-  /* entering the viewport plays; leaving it winds the plate back and re-arms the next
-     entrance.  Entering twice without leaving (a resize, a nudge) is not an entrance. */
+  /* The greeting waits for the plate to sit in the middle of the reader's screen.
+     Climbing over the fold, or sliding past along the edge, is not yet an entrance:
+     at that moment the frame is only half there and the motion would be wasted.  So
+     the trigger is the frame's centre against the viewport's centre, not any overlap.
+     2 = unframed (greet), 3 = nothing to measure yet (wait), otherwise the signed
+     distance of that centre pair, in viewport heights. */
+  function centred() {
+    var fe = null, h = 0, r = null;
+    try {
+      fe = window.frameElement;
+      if (!fe) return window.top === window ? 2 : 3;   /* the plate on its own page */
+      h = (window.parent && window.parent.innerHeight) || 0;
+      r = fe.getBoundingClientRect();
+    } catch (e) { return 3; }                /* a foreign parent tells us nothing */
+    if (!h || !r.height) return 3;           /* before the first layout there is no frame */
+    var shown = Math.min(r.bottom, h) - Math.max(r.top, 0);
+    if (shown < Math.min(80, r.height * 0.5)) return 3;   /* too little of it is there */
+    return ((r.top + r.bottom) / 2 - h / 2) / h;
+  }
+
+  /* Entering the middle plays; leaving it winds the plate back and re-arms the next
+     pass, so every trip through the centre greets once. */
   function enter(v) {
     if (v === onScreen) return;
     onScreen = v;
@@ -1031,36 +1051,42 @@ document.head.appendChild(boot);
     else { park(); armed = true; }
   }
 
-  /* How much of the frame is really in the parent's viewport.  A lazy frame loads
-     thousands of pixels early, so "loaded" says nothing about being seen. */
-  function visible() {
-    var fe = null;
-    try { fe = window.frameElement; } catch (e) {}
-    if (!fe) return true;    /* not framed: the page itself is the window */
-    var r = fe.getBoundingClientRect();
-    var h = (window.parent && window.parent.innerHeight) || 0;
-    var shown = Math.min(r.bottom, h) - Math.max(r.top, 0);
-    return shown >= Math.min(80, r.height * 0.5);
+  /* Two thresholds keep a resting scroll from flapping across the edge of the band,
+     and a sign change between two nearby samples counts as a pass too: a short drag
+     can straddle the centre without ever landing exactly on it.  A long jump across
+     the whole screen is not a pass - the plate was never near the middle long enough
+     to be seen doing anything. */
+  var last = null;
+  function tick() {
+    var d = centred();
+    if (d >= 2) { last = null; enter(d === 2); return; }
+    var inside = Math.abs(d) <= 0.18 ||
+                 (last !== null && last * d < 0 && Math.abs(d) <= 0.55);
+    if (!inside && onScreen && Math.abs(d) < 0.30) inside = true;   /* hysteresis */
+    last = d;
+    enter(inside);
   }
 
-  /* Watched from the parent's side where that is allowed: its observer sees the frame
-     slide without asking for a single layout, which matters with eight frames on one
-     post and a reader scrolling past all of them.  A foreign parent falls back to a
-     slow poll. */
+  /* Watched from the parent's side: its scroll event costs nothing until the frame
+     actually moves, which matters with eight frames on one post.  A foreign parent
+     falls back to a slow poll. */
   (function watch() {
     var p = null, fe = null;
     try { p = window.parent; fe = window.frameElement; } catch (e) {}
-    if (p && fe && p !== window && p.IntersectionObserver) {
+    var raf = 0;
+    function soon() {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; tick(); });
+    }
+    if (p && fe && p !== window && p.addEventListener) {
       try {
-        var io = new p.IntersectionObserver(function (es) {
-          var e = es[es.length - 1];
-          enter(e.isIntersecting && e.intersectionRatio >= 0.3);
-        }, { threshold: [0, 0.3] });
-        io.observe(fe);
+        p.addEventListener("scroll", soon, { capture: true, passive: true });
+        p.addEventListener("resize", soon, { passive: true });
+        tick();
         return;
       } catch (e) {}
     }
-    setInterval(function () { enter(visible()); }, 260);
+    setInterval(tick, 260);
   })();
 
   /* the stage does not exist until the figure's own script mounts it and the bench
