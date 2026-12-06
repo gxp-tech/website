@@ -1,13 +1,17 @@
 {%- comment -%}
   Inline icon set for the sidebar.
 
-  Font Awesome draws each icon as one glyph of a font, so a click can only move the
-  glyph as a whole - there are no parts to animate.  The icons below are strokes
-  instead, split into named parts (door, lid, slot, arcs...), which the stylesheet
-  animates individually on click.  Unknown icon names fall through to the original
-  <i> so adding a tab never breaks.
+  These are Font Awesome 6 Free's own glyphs, copied path for path from the
+  package's svgs/ folder, so they look exactly like the <i class="fas fa-...">
+  they replace - same curve, same weight, same optical size.  A hand-drawn set
+  was tried first; it read thin and slightly off next to 16px type.
 
-  Usage:  {% include nav-icon.html icon=tab.icon fw=true px=16 %}
+  They are inlined rather than used as a webfont because a glyph cannot be
+  animated in parts.  These are solid shapes, so the click gesture is applied to
+  the whole mark instead of to a lid or an arc; see the stylesheet.
+
+  Unknown icon names fall through to the original <i> so adding a tab never
+  breaks.  Usage:  {% include nav-icon.html icon=tab.icon px=16 %}
 {%- endcomment -%}
 
 {%- assign icon_cls = include.icon | default: 'fas fa-home' -%}
@@ -19,70 +23,55 @@
 
 {%- case key -%}
   {%- when 'fa-home' or 'fa-house' -%}
-    <svg class="hl-icon hl-home" viewBox="0 0 24 24" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
-      <path class="p-body" d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-      <path class="p-door" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+    <svg class="hl-icon hl-home" style="fill:currentColor;stroke:none" viewBox="0 0 576 512" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
+      <path d="M575.8 255.5c0 18-15 32.1-32 32.1l-32 0 .7 160.2c0 2.7-.2 5.4-.5 8.1l0 16.2c0 22.1-17.9 40-40 40l-16 0c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1L416 512l-24 0c-22.1 0-40-17.9-40-40l0-24 0-64c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32 14.3-32 32l0 64 0 24c0 22.1-17.9 40-40 40l-24 0-31.9 0c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2l-16 0c-22.1 0-40-17.9-40-40l0-112c0-.9 0-1.9 .1-2.8l0-69.7-32 0c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/>
     </svg>
 
-  {%- when 'fa-stream' or 'fa-list' -%}
-    <svg class="hl-icon hl-stream" viewBox="0 0 24 24" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
-      <path class="p-row p-row1" d="M9 6h12"/>
-      <path class="p-row p-row2" d="M9 12h12"/>
-      <path class="p-row p-row3" d="M9 18h12"/>
-      <path class="p-dot p-dot1" d="M3 6h.01"/>
-      <path class="p-dot p-dot2" d="M3 12h.01"/>
-      <path class="p-dot p-dot3" d="M3 18h.01"/>
+  {%- when 'fa-stream' or 'fa-bars-staggered' or 'fa-reorder' -%}
+    <svg class="hl-icon hl-stream" style="fill:currentColor;stroke:none" viewBox="0 0 512 512" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
+      <path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM64 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L96 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/>
     </svg>
 
   {%- when 'fa-tags' or 'fa-tag' -%}
-    <svg class="hl-icon hl-tag" viewBox="0 0 24 24" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
-      <path class="p-body" d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/>
-      <path class="p-hole" d="M7.5 7.5h.01"/>
+    <svg class="hl-icon hl-tag" style="fill:currentColor;stroke:none" viewBox="0 0 512 512" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
+      <path d="M345 39.1L472.8 168.4c52.4 53 52.4 138.2 0 191.2L360.8 472.9c-9.3 9.4-24.5 9.5-33.9 .2s-9.5-24.5-.2-33.9L438.6 325.9c33.9-34.3 33.9-89.4 0-123.7L310.9 72.9c-9.3-9.4-9.2-24.6 .2-33.9s24.6-9.2 33.9 .2zM0 229.5L0 80C0 53.5 21.5 32 48 32l149.5 0c17 0 33.3 6.7 45.3 18.7l168 168c25 25 25 65.5 0 90.5L277.3 442.7c-25 25-65.5 25-90.5 0l-168-168C6.7 262.7 0 246.5 0 229.5zM144 144a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/>
     </svg>
 
-  {%- when 'fa-archive' -%}
-    <svg class="hl-icon hl-archive" viewBox="0 0 24 24" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
-      <rect class="p-lid" x="2" y="3" width="20" height="5" rx="1"/>
-      <path class="p-body" d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/>
-      <path class="p-slot" d="M10 12h4"/>
+  {%- when 'fa-archive' or 'fa-box-archive' -%}
+    <svg class="hl-icon hl-archive" style="fill:currentColor;stroke:none" viewBox="0 0 512 512" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
+      <path d="M32 32l448 0c17.7 0 32 14.3 32 32l0 32c0 17.7-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96L0 64C0 46.3 14.3 32 32 32zm0 128l448 0 0 256c0 35.3-28.7 64-64 64L96 480c-35.3 0-64-28.7-64-64l0-256zm128 80c0 8.8 7.2 16 16 16l160 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-160 0c-8.8 0-16 7.2-16 16z"/>
     </svg>
 
   {%- when 'fa-info-circle' or 'fa-circle-info' -%}
-    <svg class="hl-icon hl-info" viewBox="0 0 24 24" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
-      <circle class="p-ring" cx="12" cy="12" r="10"/>
-      <path class="p-stem" d="M12 17v-5"/>
-      <path class="p-dot" d="M12 8h.01"/>
+    <svg class="hl-icon hl-info" style="fill:currentColor;stroke:none" viewBox="0 0 512 512" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
+      <path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/>
     </svg>
 
   {%- when 'fa-adjust' or 'fa-circle-half-stroke' -%}
-    <svg class="hl-icon hl-adjust" viewBox="0 0 24 24" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
-      <circle class="p-ring" cx="12" cy="12" r="10"/>
-      <path class="p-half" d="M12 2a10 10 0 0 1 0 20z"/>
+    <svg class="hl-icon hl-adjust" style="fill:currentColor;stroke:none" viewBox="0 0 512 512" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
+      <path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/>
     </svg>
 
-  {%- when 'fa-envelope' or 'fa-envelope-o' -%}
-    <svg class="hl-icon hl-mail" viewBox="0 0 24 24" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
-      <rect class="p-box" x="2" y="4" width="20" height="16" rx="2"/>
-      <path class="p-flap" d="m2 7 8.97 5.7a1.94 1.94 0 0 0 2.06 0L22 7"/>
+  {%- when 'fa-envelope' -%}
+    <svg class="hl-icon hl-mail" style="fill:currentColor;stroke:none" viewBox="0 0 512 512" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
+      <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/>
     </svg>
 
-  {%- when 'fa-rss' or 'fa-rss-square' -%}
-    <svg class="hl-icon hl-rss" viewBox="0 0 24 24" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
-      <path class="p-arc p-arc1" d="M4 11a9 9 0 0 1 9 9"/>
-      <path class="p-arc p-arc2" d="M4 4a16 16 0 0 1 16 16"/>
-      <path class="p-dot" d="M5 19h.01"/>
+  {%- when 'fa-rss' -%}
+    <svg class="hl-icon hl-rss" style="fill:currentColor;stroke:none" viewBox="0 0 448 512" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
+      <path d="M0 64C0 46.3 14.3 32 32 32c229.8 0 416 186.2 416 416c0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96C14.3 96 0 81.7 0 64zM0 416a64 64 0 1 1 128 0A64 64 0 1 1 0 416zM32 160c159.1 0 288 128.9 288 288c0 17.7-14.3 32-32 32s-32-14.3-32-32c0-123.7-100.3-224-224-224c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/>
     </svg>
 
   {%- when 'fa-github' -%}
-    <svg class="hl-icon hl-github" viewBox="0 0 24 24" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
-      <path class="p-mark" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+    <svg class="hl-icon hl-github" style="fill:currentColor;stroke:none" viewBox="0 0 496 512" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
+      <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
     </svg>
 
   {%- when 'fa-x-twitter' or 'fa-twitter' -%}
-    <svg class="hl-icon hl-x" viewBox="0 0 24 24" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
-      <path class="p-mark" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+    <svg class="hl-icon hl-x" style="fill:currentColor;stroke:none" viewBox="0 0 512 512" width="{{ include.px | default: 20 }}" height="{{ include.px | default: 20 }}" aria-hidden="true" focusable="false">
+      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/>
     </svg>
 
   {%- else -%}
-    <i class="{% if include.fw %}fa-fw {% endif %}{{ icon_cls }}"></i>
+    <i class="fa-fw {{ icon_cls }}" aria-hidden="true"></i>
 {%- endcase -%}

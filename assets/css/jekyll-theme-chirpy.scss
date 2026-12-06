@@ -158,28 +158,26 @@ footer {
 
 
 /* ================================================================
-   侧边栏图标 · 线稿 + 点击动作
+   侧边栏图标 · 官方字形 + 点击动作
 
-   原来的图标是 Font Awesome 字体：一个图标就是一格字模，点击时只能整个
-   平移/旋转，做不出“门开一下、盖子掀一下”的效果。这里换成 24×24 的
-   SVG 线稿（stroke 走 currentColor），拆成具名部件由样式表分别驱动。
-   触发靠 sidebar.html 里那段脚本加的 .is-play，900ms 后自动摘掉。
+   图形直接取自 Font Awesome 6 Free 的 svgs/ 目录，逐条 path 复制，所以和
+   原来的 <i class="fas fa-..."> 是同一套曲线、同一个视觉重量。之前手绘过
+   一版线稿，放在 16px 文字旁边偏细、比例也不够正，作废。
+
+   之所以内联而不继续用字体：字模整体无法拆分，而 svg 可以。不过这些都是
+   实心字形，拆成部件位移会露出底色，所以点击动作作用在整枚上。
+   触发靠 sidebar.html 里那段脚本加的 .is-play，之后自动摘掉。
    ================================================================ */
 
 #sidebar {
   .hl-icon {
+    /* fa-fw reserved 1.25em x 1em; keep it so the icons sit exactly where the
+       <i> used to.  A 576-wide house still lands 18px inside a 20px box. */
     width: 1.25em;
-    height: 1.25em;
+    height: 1em;
     flex: 0 0 auto;
-    overflow: visible;
-    fill: none;
-    stroke: currentColor;
-    /* The glyph box is 24 units wide but is drawn at 20px, so a stroke-width of
-       2.8 lands on roughly 2.3 real pixels - about the weight of the text stems
-       beside it.  Anything under 2 looks washed out next to 16px type. */
-    stroke-width: 2.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    stroke: none;
     opacity: 0.95;
     transform-origin: 50% 50%;
   }
@@ -188,186 +186,91 @@ footer {
     margin-right: 1.5rem;      /* 与原来的 <i> 间距一致 */
   }
 
-  /* The footer buttons are drawn at 16px, a fifth smaller, so the same width in
-     user units would come out visibly thinner.  Scale it back up. */
   .sidebar-bottom .hl-icon {
     width: 1em;
     height: 1em;
-    stroke-width: 3.0;
     opacity: 1;
   }
-
-  /* GitHub 的 octocat 是实心路径，不能描边 */
-  .hl-github,
-  .hl-x {
-    fill: currentColor;
-    stroke: none;
-    opacity: 0.95;
-  }
 }
 
-/* ---- 1. 首页：屋顶轻抬一下，门往下压一压 ---- */
-@keyframes hl-home-hop {
+/* ---- 点击动作
+
+   实心字形只能整枚动。动作都短（460~560ms）、幅度小，作用是给点击一个
+   确认，而不是表演；幅度再大就会显得图标在跳。 */
+
+/* 首页：轻抬一下落回 */
+@keyframes hl-hop {
   0%   { transform: translateY(0); }
-  28%  { transform: translateY(-1.8px); }
-  55%  { transform: translateY(0.5px); }
-  78%  { transform: translateY(-0.5px); }
+  34%  { transform: translateY(-2px); }
+  68%  { transform: translateY(0.6px); }
   100% { transform: translateY(0); }
 }
-@keyframes hl-home-door {
-  0%, 100% { transform: scaleY(1); }
-  35%      { transform: scaleY(0.55); }
-  70%      { transform: scaleY(1); }
+/* 分类：三条横线齐往右推一下 */
+@keyframes hl-push {
+  0%   { transform: translateX(0); }
+  30%  { transform: translateX(1.6px); }
+  66%  { transform: translateX(-0.4px); }
+  100% { transform: translateX(0); }
 }
-#sidebar .is-play .hl-home            { animation: hl-home-hop 520ms cubic-bezier(0.2, 0.9, 0.25, 1); }
-#sidebar .is-play .hl-home .p-door    {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: hl-home-door 420ms cubic-bezier(0.3, 0.8, 0.3, 1) 60ms;
+/* 标签：绕左上角斜一下 */
+@keyframes hl-tilt {
+  0%   { transform: rotate(0deg); }
+  32%  { transform: rotate(-8deg); }
+  68%  { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
 }
-
-/* ---- 2. 分类：三条线依次缩回再展开，圆点跟着亮一下 ---- */
-@keyframes hl-row-swipe {
-  0%, 100% { transform: scaleX(1); }
-  30%      { transform: scaleX(0.22); }
-  62%      { transform: scaleX(1.04); }
+/* 归档：往下压一压再弹回 */
+@keyframes hl-press {
+  0%   { transform: scale(1); }
+  32%  { transform: scale(0.92, 0.94); }
+  70%  { transform: scale(1.03, 1.02); }
+  100% { transform: scale(1); }
 }
-@keyframes hl-dot-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  40%      { transform: scale(1.7); opacity: 0.9; }
+/* 关于：缩放弹一下 */
+@keyframes hl-pop {
+  0%   { transform: scale(1); }
+  38%  { transform: scale(1.1); }
+  72%  { transform: scale(0.98); }
+  100% { transform: scale(1); }
 }
-#sidebar .is-play .hl-stream .p-row {
-  transform-box: fill-box;
-  transform-origin: 0 50%;
-  animation: hl-row-swipe 480ms cubic-bezier(0.25, 0.85, 0.3, 1);
-}
-#sidebar .is-play .hl-stream .p-row2 { animation-delay: 55ms; }
-#sidebar .is-play .hl-stream .p-row3 { animation-delay: 110ms; }
-#sidebar .is-play .hl-stream .p-dot {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: hl-dot-pulse 420ms ease-out;
-}
-#sidebar .is-play .hl-stream .p-dot2 { animation-delay: 55ms; }
-#sidebar .is-play .hl-stream .p-dot3 { animation-delay: 110ms; }
-
-/* ---- 3. 标签：绕一角斜一下，像被拎起来看 ---- */
-@keyframes hl-tag-tilt {
-  0%   { transform: rotate(0deg) scale(1); }
-  32%  { transform: rotate(-9deg) scale(0.97); }
-  68%  { transform: rotate(3.5deg) scale(1.01); }
-  100% { transform: rotate(0deg) scale(1); }
-}
-#sidebar .is-play .hl-tag {
-  transform-origin: 35% 30%;
-  animation: hl-tag-tilt 480ms cubic-bezier(0.3, 0.9, 0.3, 1);
-}
-
-/* ---- 4. 归档：盖子掀起，槽口张开，箱体微沉 ---- */
-@keyframes hl-archive-lid {
-  0%, 100% { transform: translateY(0); }
-  32%      { transform: translateY(-2.2px); }
-  70%      { transform: translateY(-0.3px); }
-}
-@keyframes hl-archive-body {
-  0%, 100% { transform: translateY(0); }
-  32%      { transform: translateY(0.9px); }
-}
-@keyframes hl-archive-slot {
-  0%, 100% { transform: scaleX(1); }
-  40%      { transform: scaleX(1.5); }
-}
-#sidebar .is-play .hl-archive .p-lid  { animation: hl-archive-lid 460ms cubic-bezier(0.2, 0.9, 0.25, 1); }
-#sidebar .is-play .hl-archive .p-body { animation: hl-archive-body 460ms cubic-bezier(0.2, 0.9, 0.25, 1); }
-#sidebar .is-play .hl-archive .p-slot {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: hl-archive-slot 460ms cubic-bezier(0.2, 0.9, 0.25, 1);
-}
-
-/* ---- 5. 关于：i 的圆点弹起，竖笔重画一遍 ---- */
-@keyframes hl-info-ring {
-  0%, 100% { transform: scale(1); }
-  40%      { transform: scale(1.06); }
-}
-@keyframes hl-info-stem {
-  0%   { stroke-dashoffset: 6; }
-  55%  { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: 0; }
-}
-@keyframes hl-info-dot {
-  0%, 100% { transform: translateY(0); }
-  38%      { transform: translateY(-3px); }
-  70%      { transform: translateY(0.6px); }
-}
-#sidebar .is-play .hl-info .p-ring {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: hl-info-ring 480ms ease-out;
-}
-#sidebar .is-play .hl-info .p-stem {
-  stroke-dasharray: 6;
-  animation: hl-info-stem 420ms ease-out;
-}
-#sidebar .is-play .hl-info .p-dot {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: hl-info-dot 460ms cubic-bezier(0.3, 0.9, 0.3, 1) 60ms;
-}
-
-/* ---- 6. 深浅色：整枚转到背面，半圆随之翻过去 ---- */
-@keyframes hl-adjust-turn {
+/* 深浅色：转半圈，跟它本身的含义对上 */
+@keyframes hl-turn {
   0%   { transform: rotate(0deg); }
   100% { transform: rotate(-180deg); }
 }
-#sidebar .is-play .hl-adjust {
-  animation: hl-adjust-turn 560ms cubic-bezier(0.35, 0.85, 0.3, 1);
+/* 邮件：上浮落下 */
+@keyframes hl-float {
+  0%   { transform: translateY(0); }
+  36%  { transform: translateY(-2px); }
+  72%  { transform: translateY(0.5px); }
+  100% { transform: translateY(0); }
+}
+/* RSS：像发了一下信号 */
+@keyframes hl-wave {
+  0%   { transform: scale(1);   opacity: 1; }
+  30%  { transform: scale(0.9); opacity: 0.7; }
+  62%  { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+/* GitHub / X：轻晃 */
+@keyframes hl-wag {
+  0%   { transform: rotate(0deg); }
+  28%  { transform: rotate(-8deg); }
+  62%  { transform: rotate(5deg); }
+  100% { transform: rotate(0deg); }
 }
 
-/* ---- 7. 邮件：信封口压平又弹回 ---- */
-@keyframes hl-mail-flap {
-  0%, 100% { transform: scaleY(1); }
-  38%      { transform: scaleY(0.12); }
-  72%      { transform: scaleY(1.04); }
-}
-@keyframes hl-mail-box {
-  0%, 100% { transform: translateY(0); }
-  38%      { transform: translateY(-0.8px); }
-}
-#sidebar .is-play .hl-mail .p-flap {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-  animation: hl-mail-flap 460ms cubic-bezier(0.3, 0.9, 0.3, 1);
-}
-#sidebar .is-play .hl-mail .p-box {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: hl-mail-box 460ms cubic-bezier(0.3, 0.9, 0.3, 1);
-}
-
-/* ---- 8. RSS：两道弧从圆点往外推 ---- */
-@keyframes hl-rss-wave {
-  0%   { transform: scale(0.7); opacity: 0.25; }
-  55%  { transform: scale(1.05); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
-}
-#sidebar .is-play .hl-rss .p-arc {
-  transform-box: fill-box;
-  transform-origin: 0 100%;
-  animation: hl-rss-wave 500ms cubic-bezier(0.2, 0.9, 0.3, 1);
-}
-#sidebar .is-play .hl-rss .p-arc2 { animation-delay: 70ms; }
-
-/* ---- 9. GitHub：实心标记轻晃 ---- */
-@keyframes hl-github-wag {
-  0%   { transform: rotate(0deg) scale(1); }
-  30%  { transform: rotate(-8deg) scale(0.95); }
-  65%  { transform: rotate(5deg) scale(1.02); }
-  100% { transform: rotate(0deg) scale(1); }
-}
-#sidebar .is-play .hl-github,
-#sidebar .is-play .hl-x {
-  animation: hl-github-wag 480ms cubic-bezier(0.3, 0.9, 0.3, 1);
+#sidebar .is-play {
+  .hl-home    { animation: hl-hop 480ms cubic-bezier(0.2, 0.9, 0.25, 1); }
+  .hl-stream  { animation: hl-push 460ms cubic-bezier(0.25, 0.85, 0.3, 1); }
+  .hl-tag     { animation: hl-tilt 480ms cubic-bezier(0.3, 0.9, 0.3, 1); transform-origin: 30% 30%; }
+  .hl-archive { animation: hl-press 460ms cubic-bezier(0.2, 0.9, 0.25, 1); }
+  .hl-info    { animation: hl-pop 460ms ease-out; }
+  .hl-adjust  { animation: hl-turn 560ms cubic-bezier(0.35, 0.85, 0.3, 1); }
+  .hl-mail    { animation: hl-float 460ms cubic-bezier(0.3, 0.9, 0.3, 1); }
+  .hl-rss     { animation: hl-wave 500ms ease-out; }
+  .hl-github,
+  .hl-x       { animation: hl-wag 480ms cubic-bezier(0.3, 0.9, 0.3, 1); }
 }
 
 /* ---- 兜底：仍是字体图标的项，整体晃一下 ---- */
