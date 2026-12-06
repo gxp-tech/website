@@ -43,7 +43,7 @@
   <div class="sidebar-bottom d-flex flex-wrap  align-items-center w-100">
     {% unless site.theme_mode %}
       <button type="button" class="btn btn-link nav-link" aria-label="切换深浅色" id="mode-toggle">
-        {% include nav-icon.html icon='fas fa-adjust' %}
+        {% include nav-icon.html icon='fas fa-adjust' px=16 %}
       </button>
 
       <script>
@@ -145,7 +145,7 @@
             rel="{{ link_types }}"
           {% endunless %}
         >
-          {% include nav-icon.html icon=entry.icon %}
+          {% include nav-icon.html icon=entry.icon px=16 %}
         </a>
       {% endif %}
     {% endfor %}
