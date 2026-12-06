@@ -174,10 +174,13 @@ footer {
     overflow: visible;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.6;
+    /* The glyph box is 24 units wide but is drawn at 20px, so a stroke-width of
+       2.8 lands on roughly 2.3 real pixels - about the weight of the text stems
+       beside it.  Anything under 2 looks washed out next to 16px type. */
+    stroke-width: 2.8;
     stroke-linecap: round;
     stroke-linejoin: round;
-    opacity: 0.85;
+    opacity: 0.95;
     transform-origin: 50% 50%;
   }
 
@@ -185,10 +188,13 @@ footer {
     margin-right: 1.5rem;      /* 与原来的 <i> 间距一致 */
   }
 
+  /* The footer buttons are drawn at 16px, a fifth smaller, so the same width in
+     user units would come out visibly thinner.  Scale it back up. */
   .sidebar-bottom .hl-icon {
     width: 1em;
     height: 1em;
-    opacity: 0.9;
+    stroke-width: 3.0;
+    opacity: 1;
   }
 
   /* GitHub 的 octocat 是实心路径，不能描边 */
