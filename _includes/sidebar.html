@@ -21,7 +21,7 @@
       <!-- home -->
       <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
         <a href="{{ '/' | relative_url }}" class="nav-link">
-          <i class="fa-fw fas fa-home"></i>
+          {% include nav-icon.html icon='fas fa-home' fw=true %}
           <span>{{ site.data.locales[include.lang].tabs.home | upcase }}</span>
         </a>
       </li>
@@ -29,7 +29,7 @@
       {% for tab in site.tabs %}
         <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
           <a href="{{ tab.url | relative_url }}" class="nav-link">
-            <i class="fa-fw {{ tab.icon }}"></i>
+            {% include nav-icon.html icon=tab.icon fw=true %}
             {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
 
             <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
@@ -43,23 +43,25 @@
   <div class="sidebar-bottom d-flex flex-wrap  align-items-center w-100">
     {% unless site.theme_mode %}
       <button type="button" class="btn btn-link nav-link" aria-label="切换深浅色" id="mode-toggle">
-        <i class="fas fa-adjust" aria-hidden="true"></i>
+        {% include nav-icon.html icon='fas fa-adjust' %}
       </button>
 
       <script>
+        /* 注意：本站构建会压掉 HTML 里的换行，双斜杠行注释会把后面的整段代码一起注掉，
+           所以这段只用块注释，语句一律带分号。 */
         (function () {
-          var KEY = 'theme'; // 与 Chirpy 原生脚本共用同一个 key，避免两套状态打架
+          var KEY = 'theme'; /* 与 Chirpy 原生脚本共用同一个 key，避免两套状态打架 */
           var root = document.documentElement;
           var mq = window.matchMedia('(prefers-color-scheme: dark)');
           var btn = document.getElementById('mode-toggle');
 
-          // 只有 light / dark 算手动指定；其余（null、'system'、脏值）一律视为跟随系统
+          /* 只有 light / dark 算手动指定；其余（null、'system'、脏值）一律视为跟随系统 */
           function saved() {
             var v = localStorage.getItem(KEY);
             return v === 'light' || v === 'dark' ? v : null;
           }
 
-          // 当前实际呈现的模式：手动优先，否则看系统
+          /* 当前实际呈现的模式：手动优先，否则看系统 */
           function shown() {
             var s = saved();
             return s || (mq.matches ? 'dark' : 'light');
@@ -70,7 +72,7 @@
             if (s) {
               root.setAttribute('data-mode', s);
             } else {
-              root.removeAttribute('data-mode'); // 交给 CSS 的 :not([data-mode]) + @media 跟随系统
+              root.removeAttribute('data-mode'); /* 交给 CSS 的 :not([data-mode]) + @media 跟随系统 */
             }
             root.setAttribute('data-bs-theme', s || (mq.matches ? 'dark' : 'light'));
             if (btn) btn.setAttribute('aria-label', shown() === 'dark' ? '切换到浅色' : '切换到深色');
@@ -78,7 +80,7 @@
 
           apply();
 
-          // 跟随系统时，系统切换要实时生效
+          /* 跟随系统时，系统切换要实时生效 */
           function onSystemChange() {
             if (!saved()) apply();
           }
@@ -87,7 +89,7 @@
 
           if (!btn) return;
           btn.addEventListener('click', function () {
-            // 按“当前看到的颜色”取反，保证每次点击都有可见变化
+            /* 按“当前看到的颜色”取反，保证每次点击都有可见变化 */
             localStorage.setItem(KEY, shown() === 'dark' ? 'light' : 'dark');
             apply();
           });
@@ -143,7 +145,7 @@
             rel="{{ link_types }}"
           {% endunless %}
         >
-          <i class="{{ entry.icon }}"></i>
+          {% include nav-icon.html icon=entry.icon %}
         </a>
       {% endif %}
     {% endfor %}
@@ -151,3 +153,56 @@
   <!-- .sidebar-bottom -->
 </aside>
 <!-- #sidebar -->
+
+<script>
+  /* 侧边栏图标的点击动作。
+     图形是 SVG，被拆成带名字的部件（门、盖子、槽口、弧线…），这里只负责
+     "点一下就让它动"，动哪个部件、怎么动由样式表决定。没收录的图标退回字体图标，
+     走整体晃动的分支，加了新 tab 也不会失灵。 */
+  (function () {
+    var bar = document.getElementById('sidebar');
+    if (!bar) return;
+
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var HOLD = 170;              /* 换页前留给动作的时间，再长就像卡了 */
+    var last = 0;
+
+    function play(el) {
+      if (!el || !el.classList) return;
+      var now = Date.now();
+      if (now - last < 320) return;      /* pointerdown 之后紧跟的 click，不重播 */
+      last = now;
+      el.classList.remove('is-play');
+      void el.offsetWidth;               /* 强制重排，否则同一段动画不会重放 */
+      el.classList.add('is-play');
+      clearTimeout(el._hlTimer);
+      el._hlTimer = setTimeout(function () { el.classList.remove('is-play'); }, 900);
+    }
+
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.button && e.button !== 0) return;
+      var el = e.target.closest('a, button');
+      if (el && bar.contains(el)) play(el);
+    }, { passive: true });
+
+    bar.addEventListener('click', function (e) {
+      var el = e.target.closest('a, button');
+      if (!el || !bar.contains(el)) return;
+      play(el);
+
+      /* 点导航链接会立刻换页，动作来不及看清，留一小段时间再走。
+         修饰键、新窗口、锚点、javascript: 一类交给浏览器自己处理。 */
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (el.tagName === 'BUTTON') return;
+      var href = el.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
+      if (el.target && el.target !== '_self') return;
+      if (calm.matches || el._hlGo) return;
+      el._hlGo = true;
+      e.preventDefault();
+      var url = el.href;
+      setTimeout(function () { window.location.href = url; }, HOLD);
+    });
+  })();
+</script>
