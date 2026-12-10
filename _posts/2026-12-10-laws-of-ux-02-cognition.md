@@ -19,265 +19,273 @@ description: 大脑的处理带宽有限：信息如何组块、选择如何变�
 
 ---
 
-## 一、组块（Chunking）
+## 一、分块（Chunking）
 
 > 原文：[Chunking](https://lawsofux.com/chunking/)
 {: .prompt-info}
 
-**一句话**：组块是一种过程——把一组信息中零散的片段拆解开来，再按有意义的方式重新组合成一个整体。组块是一个与米勒定律密切相关的心理学概念。
+**一句话**：将信息集中的各个部分分解开来，然后将它们组合成一个有意义的整体的过程。
 
 ### 要点
 
-- 组块让用户能够轻松地浏览内容。它使用户更容易识别出与自身目标相符的信息，并更快地处理这些信息，从而达成目标。
-- 把内容组织成视觉上彼此区分、层次清晰的若干组，可以让设计师使信息的组织方式与人们评估和处理数字内容的方式相吻合。
-- 组块可以帮助用户理解内容之间隐含的关系：把内容分成有区分度的模块，用规则把不同的内容分隔开来，并提供层次结构。
+- 分块处理使用户能够轻松浏览内容。它使用户能够轻松识别与自身目标相符的信息，并处理这些信息以更快地实现目标。
+- 将内容组织成视觉上不同的组，并建立清晰的层级结构，可以让设计师将信息与人们评估和处理数字内容的方式保持一致。
+- 分块可以将内容分组为不同的模块，对不同的内容应用规则，并提供层次结构，从而帮助用户理解潜在的关系。
 
 ### 起源
 
-「组块」一词来自 George A. Miller 于 1956 年发表的一篇著名论文《神奇的数字七，加减二：我们处理信息能力的某些限制》（The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information）。当时，信息论刚刚开始被应用于心理学领域；Miller 观察到，人类的某些认知任务符合「通道容量」这一模型——其容量以比特计算大致是一个常数，但短时记忆并不符合该模型。
+“组块”一词源于乔治·A·米勒1956年发表的一篇著名论文《神奇的数字七，加减二：我们信息处理能力的某些限制》。当时信息论开始应用于心理学领域，米勒观察到，一些人类认知任务符合“信道容量”模型，该模型以比特为单位，容量大致恒定，但短期记忆却不符合。
 
 ### 延伸阅读
 
-- 组块如何帮助内容处理（How Chunking Helps Content Processing）—— Kate Moran，Nielsen Norman Group
-- 组块（Chunking）—— Interaction Design Foundation
-- 为什么内容组块很重要（Why Chunking Content is Important［视频］）—— Kate Moran，Nielsen Norman Group
+- 分块如何帮助内容处理 —— 凯特·莫兰，Nielsen Norman Group
+- 分块 —— Interaction Design Foundation
+- 为什么内容分块很重要 [视频] —— 凯特·莫兰，Nielsen Norman Group
 
 ## 二、认知负荷（Cognitive Load）
 
 > 原文：[Cognitive Load](https://lawsofux.com/cognitive-load/)
 {: .prompt-info}
 
-**一句话**：理解一个界面并与它交互所需要耗费的心智资源的总量。认知负荷是一个与米勒定律密切相关的心理学概念。
+**一句话**：理解和使用界面所需的心理资源量。
 
 ### 要点
 
-- 当涌入的信息量超过我们可用的空间时，我们在心智上就很难跟上——任务变得更困难，细节被遗漏，我们开始感到不堪重负。
-- 内在认知负荷（intrinsic cognitive load）指用户为了随身携带与目标相关的信息、吸收新信息并持续追踪自身目标所付出的努力。
-- 外在认知负荷（extraneous cognitive load）指那些占用了资源、却无助于用户理解界面内容的心智加工（例如分散注意力的或不必要的设计元素）。
+- 当接收到的信息量超过我们可用的空间时，我们在精神上会难以跟上——任务变得更加困难，细节被忽略，我们开始感到不知所措。
+- 内在认知负荷是指用户为了记住与目标相关的信息、吸收新信息以及跟踪目标而需要付出的努力。
+- 无关认知负荷是指占用资源但对用户理解界面内容没有帮助的心理处理（例如分散注意力或不必要的设计元素）。
 
 ### 起源
 
-认知负荷理论由 John Sweller 在 20 世纪 80 年代末基于对问题解决的研究提出，在许多方面是对 George Miller 的信息加工理论的扩展。Sweller 主张，教学设计可以被用来降低学习者的认知负荷，这一思路最终凝结为他 1988 年发表的《认知负荷理论、学习困难与教学设计》（Cognitive Load Theory, Learning Difficulty, and Instructional Design）。后来的研究者发展出一种测量「主观心智努力」的方法，而主观心智努力正是认知负荷高低的一个指标。
+认知负荷理论由约翰·斯威勒于20世纪80年代末期提出，其理论基础源于对问题解决的研究，并在许多方面扩展了乔治·米勒的信息加工理论。斯威勒认为，教学设计可以用来降低学习者的认知负荷，并最终促成了他于1988年发表的《认知负荷理论、学习困难与教学设计》一书。之后，研究人员开发了一种测量感知心理努力的方法，该方法可以反映认知负荷。
 
 ### 延伸阅读
 
-- 什么是认知负荷？（What Is Cognitive Load?［视频］）—— Maddie Brown，Nielsen Norman Group
-- 在 UX 设计中缓解认知过载（Ease Cognitive Overload in UX Design）—— Mailchimp
-- 降低认知负荷以最大化可用性（Minimize Cognitive Load to Maximize Usability）—— Kathryn Whitenton，Nielsen Norman Group
-- 降低认知负荷的设计原则（Design Principles for Reducing Cognitive Load）—— Jon Yablonski，Laws of UX
-- 为更好的用户体验减少认知过载（Reducing Cognitive Overload For A Better User Experience）—— Danny Halarewich，Smashing Magazine
+- 什么是认知负荷？[视频] —— 麦迪·布朗，Nielsen Norman Group
+- 缓解用户体验设计中的认知过载 —— Mailchimp
+- 降低认知负荷以最大程度地提高可用性 —— 凯瑟琳·惠特顿，Nielsen Norman Group
+- 降低认知负荷的设计原则 —— Jon Yablonski，Laws of UX
+- 减少认知负荷，提升用户体验 —— 丹尼·哈拉雷维奇，Smashing Magazine
 
 ## 三、米勒定律（Miller's Law）
 
-> 原文：[Miller’s Law](https://lawsofux.com/millers-law/)
+> 原文：[Miller's Law](https://lawsofux.com/millers-law/)
 {: .prompt-info}
 
-**一句话**：普通人只能在短时记忆中保持 7 条（正负 2 条）信息。
+**一句话**：普通人的工作记忆中只能记住 7 个（正负 2 个）项目。
 
 ### 要点
 
-- 不要用「神奇的数字七」为不必要的设计限制找理由。
-- 把内容组织成更小的组块，帮助用户更容易地处理、理解和记忆。
-- 记住：短时记忆的容量因人而异，取决于个人已有的知识和所处的情境。
+- 不要用“神奇数字七”来为不必要的设计限制辩护。
+- 将内容分成更小的部分，以帮助用户轻松处理、理解和记忆。
+- 请记住，短期记忆容量因人而异，取决于其先前的知识和情境背景。
 
 ### 示例
 
-**组块（Chunking）**：组块可以组织内容，帮助用户更容易地处理、理解和记忆。
+**分块**
+
+分块处理可以组织内容，帮助用户轻松处理、理解和记忆。
 
 ### 起源
 
-1956 年，George Miller 提出，即时记忆的广度和绝对判断的广度都局限在 7 条信息左右。信息的基本单位是比特（bit），也就是在两个等概率的选项之间做出选择所需的数据量。同样地，4 比特信息就是在 16 个二元选项之间做出一次判定（即 4 次连续的二元判断）。混乱开始导致错误判断的那个临界点，就是通道容量。换句话说，通道容量是指在给定的时间段内能够通过某个通道被可靠传输的比特数量。
+1956年，乔治·米勒断言，即时记忆和绝对判断的容量都限制在7条信息左右。信息的主要单位是比特，它是从两个等概率选项中做出选择所需的数据量。同样，4比特的信息量相当于从16个二进制选项中做出一个决定（4个连续的二进制决策）。混淆导致错误判断的临界点是信道容量。换句话说，信道容量是指在一定时间内，信道能够可靠传输的比特数。
 
 ### 延伸阅读
 
-- 米勒定律、组块与工作记忆的容量（Miller's Law, Chunking, and the Capacity of Working Memory）—— Khan Academy
-- 降低认知负荷的设计原则（Design Principles for Reducing Cognitive Load）—— Jon Yablonski，Medium.com
-- 神奇的神秘四：工作记忆容量是如何被限制的，以及为什么（The Magical Mystery Four: How is Working Memory Capacity Limited, and Why?）—— Nelson Cowan，NCBI
-- 维基百科上的米勒定律（Miller's Law on Wikipedia）—— Wikipedia
+- 米勒定律、组块和工作记忆容量 —— Khan Academy
+- 降低认知负荷的设计原则 —— 乔恩·亚布隆斯基，Medium.com
+- 神奇的四大谜题：工作记忆容量是如何受到限制的，以及为什么会受到限制？ —— 纳尔逊·科恩，NCBI
+- 米勒定律（Wikipedia） —— Wikipedia
 
 ## 四、工作记忆（Working Memory）
 
 > 原文：[Working Memory](https://lawsofux.com/working-memory/)
 {: .prompt-info}
 
-**一句话**：一个临时存储并操作完成任务所需信息的认知系统。工作记忆是一个与认知负荷密切相关的心理学概念。
+**一句话**：一种认知系统，能够暂时保存和处理完成任务所需的信息。
 
 ### 要点
 
-- 工作记忆在任何时刻只能容纳 4 到 7 个组块的信息，而每个组块会在 20 到 30 秒后消退。我们用它来追踪信息，以便完成任务，但我们常常记不住自己已经看过哪些信息。因此，设计师在向用户展示信息时必须留意这一限制，确保所展示的信息既必要又相关。
-- 我们的大脑擅长认出以前见过的东西，却不擅长把新信息保持在随时可用的状态。我们可以通过让用户清楚地知道哪些信息已经看过来支持「识别优于回忆」（例如在视觉上区分已访问的链接、提供面包屑链接）。
-- 把记忆的负担交给系统，而不是用户。在必要时，我们可以让关键信息在屏幕与屏幕之间延续传递（例如让比较多个条目变得容易的对照表），从而减轻用户记忆关键信息的负担。
+- 工作记忆在任何给定时刻只能容纳 4-7 个信息块，每个信息块会在 20-30 秒后逐渐消失。我们利用工作记忆来追踪信息以完成任务，但我们常常难以记住已经看过的信息。设计师在向用户展示信息时必须注意这一限制，并确保信息既必要又相关。
+- 我们的大脑擅长识别以前见过的事物，但不太擅长记住新信息以便随时使用。我们可以通过明确哪些信息已被查看（例如，在视觉上区分已访问的链接并提供面包屑导航）来增强识别能力而非回忆能力。
+- 将记忆负担转移到系统，而不是用户。我们可以通过在必要时将关键信息从一个屏幕传递到另一个屏幕来减轻记忆负担（例如，便于比较多个项目的比较表）。
 
 ### 起源
 
-「工作记忆」这一术语由 George A. Miller、Eugene Galanter 和 Karl H. Pribram 提出，并在 20 世纪 60 年代被用于那些把心智比作计算机的理论语境中。1968 年，Richard C. Atkinson 和 Richard M. Shiffrin 用这个术语来描述他们所称的「短时存储」（short-term store）。短时存储正是此前用来指称工作记忆的名称。其他曾被提出的名称还包括短时记忆、初级记忆、即时记忆、操作记忆和暂存记忆。短时记忆是指在很短的时段内（以秒计）记住信息的能力。今天，大多数理论家使用工作记忆这一概念来取代或涵盖更早的短时记忆概念，这标志着对「操作信息」而非「仅仅维持信息」的更强强调。
+“工作记忆”一词由乔治·A·米勒、尤金·加兰特和卡尔·H·普里布拉姆提出，并在20世纪60年代被用于将大脑比作计算机的理论框架中。1968年，理查德·C·阿特金森和理查德·M·希夫林用该术语来描述他们的“短期存储”。“短期存储”是之前用来指代工作记忆的名称。其他一些名称包括短期记忆、初级记忆、即时记忆、操作性记忆和临时记忆。短期记忆是指在短时间内（以秒为单位）记住信息的能力。如今，大多数理论家使用工作记忆的概念来取代或包含较早的短期记忆概念，这标志着他们更加强调对信息的操作，而不仅仅是信息的保存。
 
-关于工作记忆神经基础的最早实验，可以追溯到一百多年前——当时 Eduard Hitzig 和 David Ferrier 爵士描述了前额叶皮层（PFC）的切除实验；他们由此得出结论：额叶皮层对认知过程而非感觉过程具有重要意义。1935 年和 1936 年，Carlyle Jacobsen 及其同事首次展示了前额叶切除对延迟反应的有害影响。
+关于工作记忆神经基础的最早实验记录可以追溯到100多年前，当时爱德华·希齐格和戴维·费里尔爵士描述了前额叶皮层（PFC）的切除实验；他们得出结论，额叶皮层对认知过程而非感觉过程更为重要。1935年和1936年，卡莱尔·雅各布森及其同事首次证明了前额叶切除对延迟反应的有害影响。
 
 ### 延伸阅读
 
-- 工作记忆与外部记忆（Working Memory and External Memory）—— Raluca Budiu，Nielsen Norman Group
-- 工作记忆与外部记忆（Working Memory and External Memory［视频］）—— Raluca Budiu，Nielsen Norman Group
-- 为更好的用户体验减少认知过载（Reducing Cognitive Overload For A Better User Experience）—— Danny Halarewich，Smashing Magazine
+- 工作记忆和外部记忆 —— 拉卢卡·布迪乌，Nielsen Norman Group
+- 工作记忆和外部记忆 [视频] —— 拉卢卡·布迪乌，Nielsen Norman Group
+- 减少认知负荷，提升用户体验 —— 丹尼·哈拉雷维奇，Smashing Magazine
 
 ## 五、选择过载（Choice Overload）
 
 > 原文：[Choice Overload](https://lawsofux.com/choice-overload/)
 {: .prompt-info}
 
-**一句话**：人们在面对大量选项时容易被压垮的倾向，常与「选择的悖论」这一说法互换使用。选择过载是一个与希克定律密切相关的心理学概念。
+**一句话**：当人们面对大量选择时容易感到不知所措，这种现象通常与“选择悖论”一词互换使用。
 
 ### 要点
 
-- 选项过多会损害用户的决策能力。用户对整个体验的感受，也可能因此受到显著影响。
-- 当比较是必要的时候，我们可以通过让相关的条目与需要做决定的选项并排对照（例如定价档位），来避免选择过载。
-- 我们可以针对决策过程优化设计来避免选择过载，并避免压垮用户：优先呈现此刻展示给用户的内容（例如精选产品），同时在前端提供缩小选择范围的工具（例如搜索与筛选）。
+- 过多的选择会削弱用户的决策能力，进而显著影响他们对整体体验的感受。
+- 当需要进行比较时，我们可以通过对相关项目和需要做出决定的选项（例如价格等级）进行并排比较，来避免选择过多。
+- 我们可以通过优化决策过程的设计来避免选择过载，并通过优先考虑在任何给定时刻向用户显示的内容（例如特色产品），以及提供预先缩小选择范围的工具（例如搜索和筛选），来避免用户感到不知所措。
 
 ### 起源
 
-过度选择（overchoice）或选择过载，是这样一种自相矛盾的现象：在种类繁多的选项之间做选择，反而可能对决策过程造成损害。这一术语最早由 Alvin Toffler 在其 1970 年出版的《未来的冲击》（Future Shock）一书中提出。
+选择过多或选择过载是一种悖论现象，即在众多选项中做出选择反而会损害决策过程。该术语最早由阿尔文·托夫勒在其1970年出版的《未来冲击》 一书中提出。
 
 ### 延伸阅读
 
-- 选择的悖论（The Paradox of Choice）—— The Decision Lab
-- 选择过载会妨碍用户决策（Choice Overload Impedes User Decision-Making［视频］）—— Alita Kendrick，Nielsen Norman Group
-- 简洁胜过选择的泛滥（Simplicity Wins over Abundance of Choice）—— Hoa Loranger，Nielsen Norman Group
+- 选择的悖论 —— The Decision Lab
+- 选择过多会阻碍用户决策 [视频] —— 阿丽塔·肯德里克，Nielsen Norman Group
+- 简约胜过繁多的选择 —— 霍阿·洛兰格，Nielsen Norman Group
 
 ## 六、希克定律（Hick's Law）
 
-> 原文：[Hick’s Law](https://lawsofux.com/hicks-law/)
+> 原文：[Hick's Law](https://lawsofux.com/hicks-law/)
 {: .prompt-info}
 
-**一句话**：做出决定所需的时间，随着选项的数量与复杂程度而增加。
+**一句话**：做出决定所需的时间会随着选择的数量和复杂程度的增加而增加。
 
 ### 要点
 
-- 当响应时间至关重要时，尽量减少选项，以缩短决策时间。
-- 把复杂的任务拆分成更小的步骤，以降低认知负荷。
-- 通过突出推荐选项，避免让用户不堪重负。
-- 使用渐进式引导（progressive onboarding），为新用户降低认知负荷。
-- 注意不要简化到抽象失真的地步。
+- 在反应时间至关重要的情况下，尽量减少选择，以缩短决策时间。
+- 将复杂任务分解成更小的步骤，以降低认知负荷。
+- 避免通过突出显示推荐选项来使用户感到不知所措。
+- 采用渐进式引导，最大限度地减少新用户的认知负荷。
+- 注意不要简化到抽象的地步。
 
 ### 示例
 
-**Google 首页**：Google 把输入关键词所需的决定压到最少——它去掉了任何可能分散输入关键词这一动作的注意力、或要求额外做决定的内容。
+**谷歌首页**
 
-**Apple TV 遥控器**：Apple TV 的遥控器不需要占用大量工作记忆，因此带来的认知负荷要小得多。通过把复杂性转移到电视界面本身，信息可以被有效地组织起来，并在菜单中逐步披露。
+Google 通过消除任何可能分散用户注意力或需要额外决策的附加内容，将输入关键词所需的决策次数降至最低。
 
-**Slack 的渐进式引导**：Slack 没有让用户在忍受几张引导幻灯片之后直接掉进一个功能齐全的应用里，而是用一个机器人来吸引用户，并引导他们在无后果的环境中去学习消息功能。为了避免新用户感到不堪重负，Slack 除了消息输入框之外隐藏了所有功能。一旦用户学会了如何通过 Slackbot 发送消息，他们才会被逐步介绍到更多功能。
+**Apple TV 遥控器**
+
+Apple TV遥控器不需要占用大量工作内存，因此认知负荷要低得多。通过将复杂性转移到电视界面本身，信息可以有效地组织并在菜单中逐步显示。
+
+**Slack 的渐进式入职培训**
+
+Slack并没有像其他应用那样，在用户完成几个引导页面后就直接让他们使用功能齐全的应用，而是使用聊天机器人来引导用户，让他们在轻松无压力的环境下学习消息功能。为了避免新用户感到不知所措，Slack会隐藏除消息输入框之外的所有功能。用户一旦学会如何通过Slack机器人发送消息，就会逐步了解其他功能。
 
 ### 起源
 
-希克定律（或称希克—海曼定律）得名于 William Edmund Hick 与 Ray Hyman 这对英美心理学家组合。1952 年，两人着手考察存在的刺激数量与个体对任一给定刺激的反应时间之间的关系。如你所料，可供选择的刺激越多，用户决定与哪一个交互所需的时间就越长。被选项轰炸的用户不得不花时间去解读和决定，这等于给了他们并不想要的工作。
+希克定律（或希克-海曼定律）以英国心理学家威廉·埃德蒙·希克和美国心理学家雷·海曼的名字命名。1952年，他们着手研究刺激物数量与个体对特定刺激物的反应时间之间的关系。正如预期的那样，可供选择的刺激物越多，用户决定与哪个刺激物互动所需的时间就越长。用户面对过多的选择，不得不花费时间来解读和做出决定，这无疑增加了他们不愿承担的工作量。
 
 ### 延伸阅读
 
-- UX 心理学：Google 搜索（UX Psychology: Google Search）—— Jon Yablonski
-- 选择过载效应：为什么简洁是完善体验的关键（The Choice Overload Effect: Why simplicity is the key to perfecting your experience）—— Jennifer Clinehens，Medium
-- 希克定律：让用户的选择更轻松（Hick's Law: Making the choice easier for users）—— Mads Soegaard，Interaction Design Foundation
-- 希克定律——快速决策（Hick's Law — Quick Decision Making）—— Anton Nikolov，Medium.com
-- 每位 UI/UX 设计师都需要了解的心理学原则（The Psychology Principles Every UI/UX Designer Needs to Know）—— Thanasis Rigopoulos，Marvel
-- 维基百科上的希克定律（Hick's Law on Wikipedia）—— Wikipedia
+- 用户体验心理学：谷歌搜索 —— 乔恩·亚布隆斯基
+- 选择过载效应：为什么简洁是完善体验的关键 —— 詹妮弗·克莱恩斯，Medium
+- 希克定律：让用户更容易做出选择 —— Mads Soegaard，Interaction Design Foundation
+- 希克定律——快速决策 —— 安东·尼科洛夫，Medium.com
+- UI/UX设计师必须了解的心理学原理 —— 塔纳西斯·里戈普洛斯，Marvel
+- Wikipedia上的希克定律 —— Wikipedia
 
 ## 七、活跃用户的悖论（Paradox of the Active User）
 
 > 原文：[Paradox of the Active User](https://lawsofux.com/paradox-of-the-active-user/)
 {: .prompt-info}
 
-**一句话**：用户从不阅读手册，而是直接开始使用软件。
+**一句话**：用户从不阅读手册，而是立即开始使用软件。
 
 ### 要点
 
-- 用户往往有动力去完成眼前的即时任务，因此他们不愿意在前期花时间阅读文档。
-- 这个悖论之所以存在，是因为如果用户肯花时间去优化系统、去更多地了解系统，从长期看他们其实能节省时间。
-- 让引导信息在整个产品体验中随处可及，并把引导设计成贴合使用情境的样子，这样无论这些活跃的新用户选择走哪条路径，引导都能帮到他们（例如带有有用信息的工具提示）。
+- 用户往往急于完成眼前的任务，因此他们不想花时间预先阅读文档。
+- 这种悖论之所以存在，是因为如果用户花时间优化系统并更多地了解系统，从长远来看，他们将节省时间。
+- 在整个产品使用过程中提供便捷的指导，并使其设计符合使用场景，以便无论活跃的新用户选择哪条路径，都能为他们提供帮助（例如，提供有用的信息的工具提示）。
 
 ### 起源
 
-这一概念最早由 Mary Beth Rosson 和 John Carroll 在 1987 年提出，是他们关于交互设计的更大工作《交互界面中的思考：人机交互的认知层面》（Interfacing thought: cognitive aspects of human-computer interaction）的一部分。Rosson 和 Carroll 发现，新用户并不阅读随计算机附送的手册，而是一上手就开始使用，即使这意味着会犯错、会撞上障碍。
+这一概念最早由玛丽·贝丝·罗森和约翰·卡罗尔于1987年提出，是他们关于交互设计的大型著作《交互思维：人机交互的认知方面》的一部分。罗森和卡罗尔发现，新用户不会阅读电脑附带的使用手册，而是直接开始使用，即使这意味着会犯错或遇到障碍。
 
 ### 延伸阅读
 
-- 为活跃用户设计引导（Onboarding for Active Users）—— Jon Yablonski，Laws of UX
-- 活跃用户的悖论（Paradox of the Active User）—— Nielsen Norman Group
-- 活跃用户的悖论（Paradox of the Active User［PDF］）—— ResearchGate
-- 活跃用户的悖论（The Paradox of Active Users［PDF］）—— ResearchGate
+- 活跃用户入门指南 —— Jon Yablonski，Laws of UX
+- 活跃用户的悖论 —— Nielsen Norman Group
+- 活跃用户的悖论 [PDF] —— ResearchGate
+- 活跃用户的悖论 [PDF] —— ResearchGate
 
 ## 八、蔡格尼克效应（Zeigarnik Effect）
 
 > 原文：[Zeigarnik Effect](https://lawsofux.com/zeigarnik-effect/)
 {: .prompt-info}
 
-**一句话**：人们对未完成或被打断的任务，记忆要好于对已完成任务的记忆。
+**一句话**：人们对未完成或被打断的任务的记忆比对已完成的任务的记忆要好。
 
 ### 要点
 
-- 通过提供明确的指示信号，让用户知道还有更多内容，从而邀请用户去发现内容。
-- 朝着目标提供人为制造的进展，有助于确保用户更有可能拥有完成该任务的动机。
+- 通过提供清晰的额外内容标识，吸引用户发现内容。
+- 人为地增加用户达成目标的进度，有助于确保用户更有可能获得完成该任务的动力。
 - 提供清晰的进度指示，以激励用户完成任务。
 
 ### 起源
 
-Bluma Wulfovna Zeigarnik（1900—1988）是一位苏联心理学家与精神病学家，也是柏林实验心理学学派与维果茨基（Vygotsky）学圈的成员。她发现了蔡格尼克效应，并为第二次世界大战后苏联把实验精神病理学确立为一门独立学科作出了贡献。20 世纪 20 年代，她做了一项关于记忆的研究，在研究中比较了与未完成任务和已完成任务相关的记忆。她发现，未完成的任务比已成功完成的任务更容易被记住。这就是今天所说的蔡格尼克效应。后来她开始在高阶神经活动研究所工作，也正是在那里，她遇到了影响她至深的维果茨基，并成为其科学家圈子的成员。同样是在那里，Zeigarnik 创建了心理学系。那段时间里，Zeigarnik 因其心理学研究于 1983 年获得 Lewin 纪念奖。
+布鲁玛·沃尔夫娜·泽加尼克（1900—1988）是一位苏联心理学家和精神病学家，柏林实验心理学学派和维果茨基学派的成员。她发现了泽加尼克效应，并为二战后苏联实验精神病理学作为一门独立学科的建立做出了贡献。20世纪20年代，她进行了一项关于记忆的研究，比较了未完成任务和完整任务的记忆效果。她发现，未完成的任务比完成的任务更容易记住。这就是现在所说的泽加尼克效应。之后，她开始在高等神经活动研究所工作，在那里她遇到了对她影响深远的维果茨基，并加入了他的科研团队。泽加尼克也是在那里创建了心理学系。1983年，泽加尼克因其心理学研究而荣获莱温纪念奖。
 
 ### 延伸阅读
 
-- 如何在 UX 中运用蔡格尼克效应（How to Use the Zeigarnik Effect in UX）—— Feifei Liu，Nielsen Norman Group
-- 禀赋式进展效应：让用户赢在起跑线（Endowed progress effect: Give your users a head start）—— Canvs Editorial，UX Collective
-- 移动终点线：目标梯度假设（Moving the Finish Line: The Goal Gradient Hypothesis）—— Farnam Street
-- 蔡格尼克效应：为什么把事情留在未完成状态如此难受（The Zeigarnik Effect: Why it is so hard to leave things incomplete）—— Abhishek Chakraborty，Medium.com
-- 蔡格尼克效应（Zeigarnik Effect）—— Coglode
-- 维基百科上的蔡格尼克效应（Zeigarnik Effect on Wikipedia）—— Wikipedia
+- 如何在用户体验设计中运用蔡格尼克效应 —— 刘菲菲，Nielsen Norman Group
+- 赋予用户先发优势：让他们获得领先优势 —— Canvs社论，UX Collective
+- 移动终点线：目标梯度假说 —— Farnam Street
+- 蔡格尼克效应：为什么很难让事情保持未完成的状态 —— 阿布舍克·查克拉博蒂，Medium.com
+- 蔡格尼克效应 —— Coglode
+- 蔡格尼克效应在Wikipedia上的条目 —— Wikipedia
 
 ## 九、目标梯度效应（Goal-Gradient Effect）
 
 > 原文：[Goal-Gradient Effect](https://lawsofux.com/goal-gradient-effect/)
 {: .prompt-info}
 
-**一句话**：越接近目标，趋近目标的倾向就越强。
+**一句话**：接近目标时，趋近目标的倾向会增加。
 
 ### 要点
 
-- 用户离完成任务越近，他们奔向终点的速度就越快。
-- 朝着目标提供人为制造的进展，有助于确保用户更有可能拥有完成该任务的动机。
+- 用户离完成任务越近，他们完成任务的速度就越快。
+- 人为地增加用户达成目标的进度，有助于确保用户更有可能获得完成该任务的动力。
 - 提供清晰的进度指示，以激励用户完成任务。
 
 ### 起源
 
-目标梯度假设最初由行为主义者 Clark Hull 于 1932 年提出，它指出：趋近某一目标的倾向会随着与该目标距离的缩短而增强。在一项检验该假设的经典实验中，Hull（1934）发现，直道上的老鼠从起点箱奔向食物的过程中会越跑越快。尽管目标梯度假设已经在动物身上得到了广泛研究（例如 Anderson 1933；Brown 1948；综述参见 Heilizer 1977），但它对人类行为与决策的含义却研究不足。此外，这一问题对奖励计划（reward programs，以下简称 RP）以及其他类型的动机系统（例如 Deighton 2000；Hsee、Yu 与 Zhang 2003；Kivetz 2003；Lal 与 Bell 2003）中的跨期消费者行为，既具有重要的理论意义，也具有重要的实践意义。
+目标梯度假说最初由行为主义者克拉克·赫尔于1932年提出，该假说认为，接近目标的倾向会随着与目标距离的缩短而增强。在一项检验该假说的经典实验中，赫尔（1934）发现，在一条笔直的通道中，老鼠从起始箱到食物的距离越近，奔跑速度就越快。尽管目标梯度假说已在动物身上得到广泛研究（例如，Anderson 1933；Brown 1948；综述见Heilizer 1977），但其对人类行为和决策的影响却鲜有研究。此外，该问题对奖励计划（以下简称RP）和其他类型的激励系统（例如，Deighton 2000；Hsee、Yu和Zhang 2003；Kivetz 2003；Lal和Bell 2003）中的跨期消费者行为具有重要的理论和实践意义。
 
 ### 延伸阅读
 
-- Uber 如何用心理学完善其客户体验（How Uber uses psychology to perfect their customer experience）—— Jennifer Clinehens，Choice Hacking
-- 移动终点线：目标梯度假设（Moving the Finish Line: The Goal Gradient Hypothesis）—— Farnam Street
-- 用目标梯度效应为动机而设计（Designing for motivation with the goal-gradient effect）—— Ian Batterbee，UX Collective
-- 目标梯度假设的复活：购买加速、虚幻的目标进展与客户留存（The Goal-Gradient Hypothesis Resurrected: Purchase Acceleration, Illusionary Goal Progress, and Customer Retention）—— Ran Kivetz、Oleg Urminsky、Yuhuang Zheng，uchicago.edu
-- 完成百分比进度指示器对于人机界面的重要性（The importance of percent-done progress indicators for computer-human interfaces）—— Brad A. Myers，Carnegie Mellon University
+- Uber如何运用心理学来完善其客户体验 —— 珍妮弗·克莱恩斯，Choice Hacking
+- 移动终点线：目标梯度假说 —— Farnam Street
+- 利用目标梯度效应进行激励设计 —— 伊恩·巴特比，UX Collective
+- 目标梯度假说再度来袭：购买加速、虚假的目标进展和客户留存 —— Ran Kivetz、Oleg Urminsky、郑玉皇，uchicago.edu
+- 完成百分比进度指标对人机交互的重要性 —— 布拉德·A·迈尔斯，Carnegie Mellon University
 
 ## 十、心流（Flow）
 
 > 原文：[Flow](https://lawsofux.com/flow/)
 {: .prompt-info}
 
-**一句话**：一个人从事某项活动时完全沉浸其中的心理状态——充满能量的专注、全情投入，以及在活动过程中的享受感。
+**一句话**：心流是一种精神状态，在这种状态下，人在进行某项活动时，会感到精力充沛、全神贯注，并享受活动的过程。
 
 ### 要点
 
-- 心流出现在任务难度与完成该任务的技能水平之间取得平衡的时候。它的特征是对当下的强烈而专注的注意力，并伴随一种完全的掌控感。
-- 过于困难的任务会导致挫败感加剧，而过于简单的任务则会导致厌倦。要找到恰当的平衡，需要让挑战与用户的技能相匹配。
-- 为心流而设计，要提供必要的反馈，使用户知道已经完成了什么动作、取得了什么成果。
-- 通过消除一切不必要的摩擦来优化效率与系统响应性，并让内容与功能可被发现，以避免用户与界面脱节。
+- 当任务难度与自身技能水平达到平衡时，就会产生心流。它的特点是高度集中注意力于当下，并伴有完全掌控感。
+- 任务难度过高会导致挫败感加剧，而任务难度过低则会导致厌倦感。找到合适的平衡点需要将挑战难度与用户的技能水平相匹配。
+- 通过提供必要的反馈来设计心流，使用户知道已经执行了什么操作以及完成了什么。
+- 通过消除任何不必要的摩擦来优化效率和系统响应速度，并使内容和功能易于发现，从而避免用户与界面失去互动。
 
 ### 起源
 
-心流由心理学家 Mihály Csíkszentmihályi 于 1975 年提出，此后被广泛引用到各个领域（在作业治疗领域尤为被认可），尽管这一概念据说以其他名称存在已有数千年之久。
+“心流”一词由心理学家米哈里·契克森米哈赖 (Mihály Csíkszentmihályi) 于 1975 年提出，并在各个领域被广泛提及（尤其在职业治疗领域得到广泛认可），尽管有人声称该概念以其他名称存在了数千年。
 
 ### 延伸阅读
 
-- 创造心流的 3 条设计原则（The 3 design principles for creating flow）—— Rahul Vohra，Superhuman
-- 为心流而设计（Designing For Flow）—— Jim Ramsey，A List Apart
-- 在 UX 设计中达成心流的 7 个步骤（7 Steps to Achieving Flow in UX Design）—— Elaine Tran，UX Collective
-- 超越任务完成：设计中的心流（Beyond Task Completion: Flow in Design）—— Dana Chisnell，UX Magazine
+- 创建心流的 3 个设计原则 —— 拉胡尔·沃赫拉，Superhuman
+- 为心流而设计 —— 吉姆·拉姆齐，A List Apart
+- 7 个步骤助您在用户体验设计中进入心流状态 —— Elaine Tran，UX Collective
+- 超越任务完成：设计中的心流 —— Dana Chisnell，UX Magazine
 
 ---
 
