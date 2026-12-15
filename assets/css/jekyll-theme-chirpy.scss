@@ -292,3 +292,38 @@ footer {
     animation: none !important;
   }
 }
+/* ===== 置顶标记：卡片左上角 · 书签 ===== */
+#post-list .card .card-body { position: relative; }
+
+#post-list article .pin {
+  position: absolute;
+  top: 0;                   /* 上边缘贴卡片上边缘 */
+  left: 28px;               /* = .card-body 左右内边距，与标题左边缘对齐 */
+  margin: 0 !important;
+  display: inline-flex;
+  line-height: 1;
+  color: var(--text-muted-color);
+  z-index: 2;
+}
+
+/* 原图钉字形与文字都关掉 */
+#post-list article .pin > i,
+#post-list article .pin > span { display: none; }
+
+/* 书签 */
+#post-list article .pin::before {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  content: "\f02e";
+  font-size: 16px;
+  line-height: 16px;
+  display: block;
+  transform: scaleX(-1);
+}
+
+/* 深色下实心书签色块更重，压一档透明度 */
+html[data-mode="dark"] #post-list article .pin::before { opacity: .85; }
+
+@media (max-width: 767px) {
+  #post-list article .pin { left: 16px; }
+}
