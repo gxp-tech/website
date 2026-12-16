@@ -161,6 +161,7 @@
         display: block !important;
       }
     </style>
+{% comment %}
 <script>
   (function () {
     function init() {
@@ -210,6 +211,9 @@
     }
   })();
 </script>
+{% endcomment %}
 
-
+<script defer src="{{ '/assets/js/read-progress.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/sidebar-cat.js' | relative_url }}"></script>
+  
 </head>
