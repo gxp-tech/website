@@ -327,3 +327,5 @@ html[data-mode="dark"] #post-list article .pin::before { opacity: .85; }
 @media (max-width: 767px) {
   #post-list article .pin { left: 16px; }
 }
+<script defer src="{{ '/assets/js/read-progress.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/sidebar-cat.js' | relative_url }}"></script>
