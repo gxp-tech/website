@@ -607,7 +607,7 @@ html[data-mode="dark"] #post-list article .pin::before { opacity: .85; }
   border-radius: 0 !important;   /* Bootstrap .rounded-circle 带 !important，不加会被椭圆裁切 */
   box-shadow: none;              /* 主题给头像的 2px 白环 */
   overflow: visible;
-  background: url("/website/assets/img/sidebar-cat/scene.png") no-repeat left center / 100% 100%;
+  background: url("/website/assets/img/sidebar-cat/scene.webp") no-repeat left center / 100% 100%;
 }
 #sidebar #avatar img { display: none; }
 
