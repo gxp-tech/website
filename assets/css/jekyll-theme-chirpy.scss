@@ -327,5 +327,295 @@ html[data-mode="dark"] #post-list article .pin::before { opacity: .85; }
 @media (max-width: 767px) {
   #post-list article .pin { left: 16px; }
 }
-<script defer src="{{ '/assets/js/read-progress.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/js/sidebar-cat.js' | relative_url }}"></script>
+
+/* ================================================================
+   阅读进度条（毛线球 + 追球猫）+ 侧栏猫
+   粘贴位置：assets/css/jekyll-theme-chirpy.scss 最末尾
+   ================================================================ */
+
+/* ================================================================
+   阅读进度条 · 滚毛线球（线条版）
+
+   粘贴位置：assets/css/jekyll-theme-chirpy.scss 最末尾。
+   这是接在原有 #read-progress 规则后面的追加样式，不替换原规则。
+
+   线的部分沿用原来的 #read-progress 元素，但改成 SVG 微起伏线：
+     1px 描边压在原 #topbar-wrapper 的 border-bottom 那行上，
+     起伏 ±1.2px、波长 27~68px 两根正弦叠加（脚本画 path，clip 控制长度），
+     颜色 #000 / 深色 #e8e8e8，与原进度线一致。
+   球的部分是本段新增的 #read-yarn：
+     11×11 的内联 SVG 线团（旧版 22px 的一半），单笔连续绕出来的。
+     bottom:-1px 让球底压进进度线那一行；脚本按球心处的起伏值给球加
+     同样的上下位移，球顺着线滚、不悬空。
+
+   注意：CSS 注释不能嵌套。
+   ================================================================ */
+
+/* ---- 进度线：清掉原纯色直条，改由 SVG path 画微起伏线 ---- */
+#read-progress {
+  height: 5px;               /* 起伏带高度：中心 ±2.5px */
+  bottom: -3px;              /* 中心线（本地 y=2.5）= 原 1px 进度线/顶栏 border 那行（79.5） */
+  background: none;          /* 盖掉原规则的黑底色 */
+  transform: none;           /* 盖掉原 scaleX(0)，长度由 clip 控制 */
+  transform-origin: 0 50%;
+  overflow: visible;
+  will-change: auto;
+}
+
+[data-mode="dark"] #read-progress,
+[data-bs-theme="dark"] #read-progress {
+  background: none;
+}
+
+#read-progress svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#read-progress path {
+  fill: none;
+  stroke: #000;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-mode="dark"] #read-progress path,
+[data-bs-theme="dark"] #read-progress path {
+  stroke: #e8e8e8;
+}
+
+#read-yarn {
+  position: absolute;
+  left: 0;
+  bottom: -1px;              /* 球底压进进度线所在的 1px 行，转动时不露缝 */
+  width: 11px;               /* 球径；改这里要同时改脚本里的 BALL */
+  height: 11px;
+  line-height: 0;
+  color: #000;               /* 亮色模式下与线同色 */
+  pointer-events: none;
+  z-index: 4;                /* 压在 #read-progress（z-index: 3）上面 */
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+
+#read-yarn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-mode="dark"] #read-yarn,
+[data-bs-theme="dark"] #read-yarn {
+  color: #fff;
+}
+
+/* 系统开了“减弱动态效果”时只保留线，不显示球 */
+@media (prefers-reduced-motion: reduce) {
+  #read-yarn { display: none !important; }
+}
+
+/* ================================================================
+   阅读进度条 + 滚毛线球 + 追球猫（原型追加样式）
+   前置：final/read-yarn.css 的 #read-progress / #read-yarn 规则
+   ================================================================ */
+
+#read-cat {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 30px;
+  height: 17px;
+  pointer-events: none;
+  z-index: 5;                /* 扑过球时从球上方越过 */
+  will-change: transform;
+  --cat-body: #1c1c1e;
+  --cat-far: #2b2b30;
+  --cat-eye: #ffffff;
+  --cat-whisk: #1c1c1e;
+}
+
+#read-cat .cat-flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+}
+
+#read-cat .cat-art { display: block; }
+#read-cat .c-body { fill: var(--cat-body); }
+#read-cat .c-far { fill: var(--cat-far); }
+#read-cat .c-eye { fill: var(--cat-eye); }
+#read-cat .s-body { stroke: var(--cat-body); }
+#read-cat .s-far { stroke: var(--cat-far); }
+#read-cat .s-whisk { stroke: var(--cat-whisk); }
+
+/* 骨架（走/跑/跳）：铺满 30x17 */
+#read-cat .cat-art-move { width: 100%; height: 100%; }
+
+/* 蹲坐形：同一套黑团子 + 大白眼，22x19.8，脚底同样落在进度线上 */
+#read-cat .cat-art-sit {
+  position: absolute;
+  left: 8px;
+  bottom: 0;
+  width: 22px;
+  height: 19.8px;
+  display: none;
+}
+
+#read-cat.is-sit .cat-art-move { display: none; }
+#read-cat.is-sit .cat-art-sit { display: block; }
+
+/* 蹲坐时尾巴轻轻摆 */
+#read-cat .sit-tail {
+  transform-box: view-box;
+  transform-origin: 12.5px 32.6px;
+  animation: read-cat-tail 2.6s ease-in-out infinite;
+}
+
+@keyframes read-cat-tail {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+/* 暗色下整体当墨迹翻白（和球、线、字一致） */
+[data-mode="dark"] #read-cat,
+[data-bs-theme="dark"] #read-cat {
+  filter: brightness(0) invert(1);
+}
+
+/* 系统开了“减弱动态效果”时猫也一起收起，只留线 */
+@media (prefers-reduced-motion: reduce) {
+  #read-cat { display: none !important; }
+}
+
+/* ================================================================
+   侧栏追球猫（原型样式）
+   图片：scene.png（球+线）/ torso.png / head.png / paw.png / eye-l.png / eye-r.png
+         lift/lift-match.png（拎姿整图）
+   画布 2060x540，下面 780px 留给拽起时垂下来的身体
+   ================================================================ */
+
+/* 画布外框：只负责定位和缩放，本身不接收指针 */
+.sb-cat {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 2060px;
+  height: 1320px;
+  transform-origin: 0 0;
+  z-index: 1020;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 被拎起来时整只猫绕后颈摆。后颈在画布里的位置由脚本算好写进 CSS 变量 */
+.sb-cat-rot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2060px;
+  height: 1320px;
+  transform-origin: 966.7px 102.2px;
+  will-change: transform;
+}
+
+.sb-cat-rig {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2060px;
+  height: 1320px;
+  overflow: visible;
+  pointer-events: none;
+}
+.sb-cat-rig path,
+.sb-cat-rig circle { fill: #262626; }
+
+/* 趴姿整组：切换姿态时整体淡出 */
+.sb-rest {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2060px;
+  height: 1320px;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.sb-cat-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2060px;
+  height: 540px;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* 拎姿整图：位置和尺寸由脚本按头高对齐后写入内联样式 */
+.sb-cat-lift {
+  position: absolute;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* 眼睛：趴姿的半眯眼 */
+.sb-eye {
+  position: absolute;
+  pointer-events: none;
+}
+.sb-eye img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+}
+
+/* 眼睑：从上往下盖，盖满就是闭眼。周围本来就是毛色，所以一块纯色就够 */
+.sb-lid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0;
+  background: #262626;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+/* 抓取区：猫身的可见范围。趴姿 / 拎姿各一块，脚本按当前姿态决定谁接收指针 */
+.sb-cat-hit {
+  position: absolute;
+  pointer-events: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.sb-cat.is-grab .sb-cat-hit { cursor: grabbing; }
+
+/* ---------- 头像位：换成球 + 线 + 地面线 ---------- */
+#sidebar #avatar {
+  display: block;
+  width: 240px;
+  height: 62.9px;
+  margin: 0 0 0 -40px;
+  border-radius: 0 !important;   /* Bootstrap .rounded-circle 带 !important，不加会被椭圆裁切 */
+  box-shadow: none;              /* 主题给头像的 2px 白环 */
+  overflow: visible;
+  background: url("/website/assets/img/sidebar-cat/scene.png") no-repeat left center / 100% 100%;
+}
+#sidebar #avatar img { display: none; }
+
+#sidebar .site-title { margin-top: 22px; }
+
+@media (min-width: 1650px) {
+  #sidebar #avatar { width: 280px; height: 73.4px; margin-left: -56px; }
+}
+
+/* 深色模式先不做：等浅色跑通再说 */
+
