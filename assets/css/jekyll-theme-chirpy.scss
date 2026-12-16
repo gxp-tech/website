@@ -603,7 +603,7 @@ html[data-mode="dark"] #post-list article .pin::before { opacity: .85; }
   display: block;
   width: 240px;
   height: 62.9px;
-  margin: 0 0 0 -40px;
+  margin: 0 0 0 -30px;
   border-radius: 0 !important;   /* Bootstrap .rounded-circle 带 !important，不加会被椭圆裁切 */
   box-shadow: none;              /* 主题给头像的 2px 白环 */
   overflow: visible;
@@ -614,7 +614,7 @@ html[data-mode="dark"] #post-list article .pin::before { opacity: .85; }
 #sidebar .site-title { margin-top: 22px; }
 
 @media (min-width: 1650px) {
-  #sidebar #avatar { width: 280px; height: 73.4px; margin-left: -56px; }
+  #sidebar #avatar { width: 280px; height: 73.4px; margin-left: -46px; }
 }
 
 /* 深色模式先不做：等浅色跑通再说 */
