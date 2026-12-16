@@ -2,15 +2,15 @@
    侧栏追球猫：两套姿态贴图切换
 
    趴姿（rest）—— 分层位图，脚本生成尾巴：
-     scene.png    毛线球 + 线 + 地面浅线 —— 留在 #avatar 里，猫被拖走也不动
-     torso.png    躯干（尾巴、头、前爪都已挖掉）
-     head.png     头 + 耳 + 胡须
-     paw.png      趴着伸出的前爪
-     eye-l/r.png  半眯眼
+     scene.webp    毛线球 + 线 + 地面浅线 —— 留在 #avatar 里，猫被拖走也不动
+     torso.webp   躯干（尾巴、头、前爪都已挖掉）
+     head.webp     头 + 耳 + 胡须
+     paw.webp     趴着伸出的前爪
+     eye-l/r.webp  半眯眼
      尾巴         脚本按参数生成（要求无毛刺），会周期拍动
 
    拎姿（lift）—— 参考图整张抠出来的一张图，不再做任何形变：
-     lift/lift-match.png   毛色已对齐到 #262626，眼白 / 胡须保留
+     lift/lift-match.webp   毛色已对齐到 #262626，眼白 / 胡须保留
 
    为什么不用形变：趴姿躯干是横长条，转 90° 加宽之后是"掰"出来的，
    跟参考图那种"后颈被拎住、身体整体垂下"的造型不是一回事。
@@ -160,12 +160,12 @@ var SB_CAT = (function () {
     var sidebar = document.getElementById('sidebar');
     var avatar = document.getElementById('avatar');
     var A = {
-      torso: '/website/assets/img/sidebar-cat/torso.png',
-      head: '/website/assets/img/sidebar-cat/head.png',
-      paw: '/website/assets/img/sidebar-cat/paw.png',
-      eyeL: '/website/assets/img/sidebar-cat/eye-l.png',
-      eyeR: '/website/assets/img/sidebar-cat/eye-r.png',
-      lift: '/website/assets/img/sidebar-cat/lift.png'
+      torso: '/website/assets/img/sidebar-cat/torso.webp',
+      head: '/website/assets/img/sidebar-cat/head.webp',
+      paw: '/website/assets/img/sidebar-cat/paw.webp',
+      eyeL: '/website/assets/img/sidebar-cat/eye-l.webp',
+      eyeR: '/website/assets/img/sidebar-cat/eye-r.webp',
+      lift: '/website/assets/img/sidebar-cat/lift.webp'
     };
     if (!sidebar || !avatar || !A.torso || !A.lift) return;
 
