@@ -2,15 +2,15 @@
    侧栏追球猫：两套姿态贴图切换
 
    趴姿（rest）—— 分层位图，脚本生成尾巴：
-     scene.webp    毛线球 + 线 + 地面浅线 —— 留在 #avatar 里，猫被拖走也不动
-     torso.webp   躯干（尾巴、头、前爪都已挖掉）
-     head.webp     头 + 耳 + 胡须
-     paw.webp     趴着伸出的前爪
-     eye-l/r.webp  半眯眼
+     scene.png    毛线球 + 线 + 地面浅线 —— 留在 #avatar 里，猫被拖走也不动
+     torso.png    躯干（尾巴、头、前爪都已挖掉）
+     head.png     头 + 耳 + 胡须
+     paw.png      趴着伸出的前爪
+     eye-l/r.png  半眯眼
      尾巴         脚本按参数生成（要求无毛刺），会周期拍动
 
    拎姿（lift）—— 参考图整张抠出来的一张图，不再做任何形变：
-     lift/lift-match.webp   毛色已对齐到 #262626，眼白 / 胡须保留
+     lift/lift-match.png   毛色已对齐到 #262626，眼白 / 胡须保留
 
    为什么不用形变：趴姿躯干是横长条，转 90° 加宽之后是"掰"出来的，
    跟参考图那种"后颈被拎住、身体整体垂下"的造型不是一回事。
@@ -465,9 +465,58 @@ var SB_CAT = (function () {
     cat.addEventListener('lostpointercapture', release);
     cat.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
+    /* ---------- 跟随侧栏抽屉 ----------
+       小屏（<850px）下侧栏不是 display 切换，而是 transform: translateX(-260px) → translateX(0)，
+       过渡 0.4s。猫是 position:fixed 挂在 body 上，自己不参与侧栏的 transform，
+       位置只能靠 measure() 量 #avatar 的实测矩形。
+
+       原来只在 transitionend 量一次，于是过渡那 0.4s 里侧栏在动、猫钉在原地：
+         · 展开：猫停在屏幕外（实测 x = -250），侧栏滑完了才「跳」出来
+         · 收起：猫先停在原地（实测 x = 10）压在正文上（z-index 1020 > 侧栏 2），侧栏滑完才瞬移消失
+
+       改成：过渡一开始（transitionrun / transitionstart）或抽屉属性一变（MutationObserver，
+       兜住「没有过渡」的情况，比如过渡被关掉）就逐帧跟着量，
+       直到侧栏矩形连续 4 帧不再变才停 —— 比只听 transitionend 多几帧余量，
+       过渡被打断（transitioncancel）也不会漏。 */
+    var followRaf = 0, followStill = 0, followKey = '';
+
+    function follow() {
+      followRaf = 0;
+      var sr = sidebar.getBoundingClientRect();
+      var key = sr.left.toFixed(2) + '|' + sr.top.toFixed(2) + '|' + sr.width.toFixed(2);
+      measure();
+      if (key === followKey) followStill++; else { followStill = 0; followKey = key; }
+      if (followStill < 4) followRaf = requestAnimationFrame(follow);
+    }
+
+    function startFollow() {
+      followStill = 0;
+      followKey = '';
+      /* 立刻量一次，不等下一帧：过渡刚开始时侧栏还没动，但属性一变（MutationObserver 是微任务，
+         早于下一次渲染）就能把位置对齐到起点，避免第一帧出现「侧栏已动、猫没动」的错位 */
+      measure();
+      if (!followRaf) followRaf = requestAnimationFrame(follow);
+    }
+
     window.addEventListener('resize', measure);
     sidebar.addEventListener('scroll', measure, { passive: true });
-    sidebar.addEventListener('transitionend', measure);
+    /* transition 事件会从子元素冒泡上来（.profile-wrapper / .site-title 都有 transition:all .3s），
+       只认 #sidebar 自己那一次，否则每次 hover 菜单都会白跑一轮跟随 */
+    function onSideTransition(e) {
+      if (e.target !== sidebar) return;
+      startFollow();
+    }
+    sidebar.addEventListener('transitionrun', onSideTransition);
+    sidebar.addEventListener('transitionstart', onSideTransition);
+    sidebar.addEventListener('transitionend', onSideTransition);
+    sidebar.addEventListener('transitioncancel', onSideTransition);
+    /* 抽屉属性挂在 <body> 上（实测），属性一变就跟上，不依赖过渡事件 */
+    if (window.MutationObserver) {
+      new MutationObserver(startFollow).observe(document.body, {
+        attributes: true,
+        attributeFilter: ['sidebar-display']
+      });
+    }
     measure();
     kick();
 
