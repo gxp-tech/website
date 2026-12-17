@@ -1,0 +1,672 @@
+---
+---
+/* prettier-ignore */
+@use 'main{%- if jekyll.environment == 'production' -%}.bundle{%- endif -%}' as *;
+
+/* append your custom style below */
+
+/* --- 强化版普通表格样式 --- */
+table:not([class*='prompt-']):not(.rouge-table) {
+  table-layout: fixed !important; /* 必须：强制固定布局，防止撑开 */
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 2px solid var(--main-border-color) !important;
+  border-radius: 12px !important;
+  background-color: var(--card-bg) !important;
+  overflow: hidden;
+  margin: 1.5rem 0;
+
+  th, td {
+    border-right: 1px solid var(--main-border-color) !important;
+    border-bottom: 1px solid var(--main-border-color) !important;
+    padding: 10px 15px;
+    white-space: normal !important; /* 允许换行 */
+    word-break: break-all !important; /* 核心：强制字符级断行 */
+    overflow-wrap: break-word !important;
+  }
+}
+
+/* --- 修复 Plaintext 行号与代码文本错位 --- */
+
+/* 1. 统一代码块内表格的垂直对齐和行高 */
+.post-content .language-plaintext .rouge-table {
+  border-collapse: collapse !important;
+  line-height: 1.5 !important; /* 确保每一行的高度基准一致 */
+
+  /* 2. 针对左侧行号单元格 (gutter) */
+  td.gutter {
+    padding: 0.8rem 0.5rem !important; /* 必须与下方 code 区域完全一致 */
+    vertical-align: top !important;    /* 强制置顶对齐 */
+    
+    pre.lineno {
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      text-align: right !important;
+      /* 确保字体大小一致，防止行高被撑开 */
+      font-size: 0.85rem !important; 
+    }
+  }
+
+  /* 3. 针对右侧代码区域 (code) */
+  td.rouge-code {
+    padding: 0.8rem 1rem !important; /* 统一垂直间距 */
+    vertical-align: top !important;
+
+    pre {
+      margin: 0 !important;
+      padding: 0 !important;
+      white-space: pre-wrap !important; /* 保持你的自动换行需求 */
+      word-break: break-all !important;
+    }
+  }
+}
+
+/* --- 锁定顶部栏高度，防止切换页面时布局跳动 --- */
+
+#topbar-wrapper {
+  /* 统一首页与内页的顶部空间，不再使用 margin-top 这种会引起位移的属性 */
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+  
+  /* 给顶部栏一个绝对的高度，这能彻底锁死它的位置 */
+  min-height: 80px !important; 
+  height: 80px !important;
+  
+  /* 分割线 */
+  border-bottom: 1px solid var(--main-border-color) !important;
+  
+  /* 关键：防止加载时闪烁 */
+  transition: none !important;
+}
+
+/* 确保内部的 flex 容器也对齐 */
+#topbar {
+  height: 100% !important;
+}
+
+/* --- 进一步减淡底部页脚文字 --- */
+footer {
+  /* 增加透明度，数值越小越透明（0.4 - 0.6 是比较合适的范围） */
+  opacity: 0.3 !important;
+  
+  /* 可选：如果你想让文字更纤细一点，可以减小字重 */
+  font-weight: 200 !important;
+}
+
+/* --- 头部组件吸顶显示 --- */
+
+#topbar-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--main-bg);
+  width: 100%;
+  transition: transform 0.3s ease-in-out; /* 平滑隐藏动画 */
+}
+
+/* 针对右侧 TOC 容器的吸顶偏移 */
+/* 根据你的具体主题版本，这个容器名可能是 #toc-wrapper, .toc-panel 或 .panel */
+#toc-wrapper {
+  position: -webkit-sticky;
+  position: sticky;
+  /* top 值就是吸顶后距离顶部的间距，这里设置为 60px 左右以露出标题 */
+  top: 60px !important; 
+  transition: top 0.3s ease;
+}
+
+/* 如果你的 TOC 上方有一个固定的标题容器，确保它不会被遮挡 */
+.panel-heading {
+  margin-bottom: 10px;
+}
+/* ================================================================
+   阅读进度条 · 画在顶栏那条 1px 分隔线上
+
+   原理：不新增一条独立的线，而是把进度条作为 #topbar-wrapper 的
+   绝对定位子元素，bottom:-1px / height:1px 精确压在你原有的
+   border-bottom 上。0% 时看不见，100% 时那条灰线整条变黑。
+
+   前置条件：文件里已有 #topbar-wrapper{position:sticky;top:0}
+   （"头部组件吸顶显示"那一段），这里不重复声明。
+   ================================================================ */
+
+#read-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;              /* 压住父元素的 border-bottom */
+  height: 1px;               /* 与分隔线同高；想更粗就改这里 */
+  background: #000;          /* 黑色 */
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 3;                /* 高于父元素的 border 绘制层级 */
+}
+
+/* 深色模式下纯黑看不见（顶栏底色 #1b1b1e），换成白色。
+   Chirpy 7 把主题记在 <html data-bs-theme="dark"> 上（老版本用 data-mode），
+   两个都写上，换主题版本也不会失效。不需要深色适配就把这一块整段删掉。 */
+[data-mode="dark"] #read-progress,
+[data-bs-theme="dark"] #read-progress {
+  background: #fff;
+}
+
+/* 想更明显：取消下面这行的注释（height 和 bottom 必须同时改） */
+/* #read-progress { height: 2px; bottom: -2px; } */
+
+
+/* ================================================================
+   侧边栏图标 · 官方字形 + 点击动作
+
+   图形直接取自 Font Awesome 6 Free 的 svgs/ 目录，逐条 path 复制，所以和
+   原来的 <i class="fas fa-..."> 是同一套曲线、同一个视觉重量。之前手绘过
+   一版线稿，放在 16px 文字旁边偏细、比例也不够正，作废。
+
+   之所以内联而不继续用字体：字模整体无法拆分，而 svg 可以。不过这些都是
+   实心字形，拆成部件位移会露出底色，所以点击动作作用在整枚上。
+   触发靠 sidebar.html 里那段脚本加的 .is-play，之后自动摘掉。
+   ================================================================ */
+
+#sidebar {
+  .hl-icon {
+    /* fa-fw reserved 1.25em x 1em; keep it so the icons sit exactly where the
+       <i> used to.  A 576-wide house still lands 18px inside a 20px box. */
+    width: 1.25em;
+    height: 1em;
+    flex: 0 0 auto;
+    fill: currentColor;
+    stroke: none;
+    opacity: 0.95;
+    transform-origin: 50% 50%;
+  }
+
+  ul a.nav-link .hl-icon {
+    margin-right: 1.5rem;      /* 与原来的 <i> 间距一致 */
+  }
+
+  .sidebar-bottom .hl-icon {
+    width: 1em;
+    height: 1em;
+    opacity: 1;
+  }
+}
+
+/* ---- 点击动作
+
+   实心字形只能整枚动。动作都短（460~560ms）、幅度小，作用是给点击一个
+   确认，而不是表演；幅度再大就会显得图标在跳。 */
+
+/* 首页：轻抬一下落回 */
+@keyframes hl-hop {
+  0%   { transform: translateY(0); }
+  34%  { transform: translateY(-2px); }
+  68%  { transform: translateY(0.6px); }
+  100% { transform: translateY(0); }
+}
+/* 分类：三条横线齐往右推一下 */
+@keyframes hl-push {
+  0%   { transform: translateX(0); }
+  30%  { transform: translateX(1.6px); }
+  66%  { transform: translateX(-0.4px); }
+  100% { transform: translateX(0); }
+}
+/* 标签：绕左上角斜一下 */
+@keyframes hl-tilt {
+  0%   { transform: rotate(0deg); }
+  32%  { transform: rotate(-8deg); }
+  68%  { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
+}
+/* 归档：往下压一压再弹回 */
+@keyframes hl-press {
+  0%   { transform: scale(1); }
+  32%  { transform: scale(0.92, 0.94); }
+  70%  { transform: scale(1.03, 1.02); }
+  100% { transform: scale(1); }
+}
+/* 关于：缩放弹一下 */
+@keyframes hl-pop {
+  0%   { transform: scale(1); }
+  38%  { transform: scale(1.1); }
+  72%  { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+/* 深浅色：转半圈，跟它本身的含义对上 */
+@keyframes hl-turn {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(-180deg); }
+}
+/* 邮件：上浮落下 */
+@keyframes hl-float {
+  0%   { transform: translateY(0); }
+  36%  { transform: translateY(-2px); }
+  72%  { transform: translateY(0.5px); }
+  100% { transform: translateY(0); }
+}
+/* RSS：像发了一下信号 */
+@keyframes hl-wave {
+  0%   { transform: scale(1);   opacity: 1; }
+  30%  { transform: scale(0.9); opacity: 0.7; }
+  62%  { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+/* GitHub / X：轻晃 */
+@keyframes hl-wag {
+  0%   { transform: rotate(0deg); }
+  28%  { transform: rotate(-8deg); }
+  62%  { transform: rotate(5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+#sidebar .is-play {
+  .hl-home    { animation: hl-hop 480ms cubic-bezier(0.2, 0.9, 0.25, 1); }
+  .hl-stream  { animation: hl-push 460ms cubic-bezier(0.25, 0.85, 0.3, 1); }
+  .hl-tag     { animation: hl-tilt 480ms cubic-bezier(0.3, 0.9, 0.3, 1); transform-origin: 30% 30%; }
+  .hl-archive { animation: hl-press 460ms cubic-bezier(0.2, 0.9, 0.25, 1); }
+  .hl-info    { animation: hl-pop 460ms ease-out; }
+  .hl-adjust  { animation: hl-turn 560ms cubic-bezier(0.35, 0.85, 0.3, 1); }
+  .hl-mail    { animation: hl-float 460ms cubic-bezier(0.3, 0.9, 0.3, 1); }
+  .hl-rss     { animation: hl-wave 500ms ease-out; }
+  .hl-github,
+  .hl-x       { animation: hl-wag 480ms cubic-bezier(0.3, 0.9, 0.3, 1); }
+}
+
+/* ---- 兜底：仍是字体图标的项，整体晃一下 ---- */
+@keyframes hl-glyph-wag {
+  0%   { transform: rotate(0deg); }
+  28%  { transform: rotate(-11deg); }
+  62%  { transform: rotate(7deg); }
+  100% { transform: rotate(0deg); }
+}
+#sidebar .is-play i {
+  display: inline-block;
+  animation: hl-glyph-wag 440ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar .is-play .hl-icon,
+  #sidebar .is-play .hl-icon *,
+  #sidebar .is-play i {
+    animation: none !important;
+  }
+}
+/* ===== 置顶标记：卡片左上角 · 书签 ===== */
+#post-list .card .card-body { position: relative; }
+
+#post-list article .pin {
+  position: absolute;
+  top: 0;                   /* 上边缘贴卡片上边缘 */
+  left: 28px;               /* = .card-body 左右内边距，与标题左边缘对齐 */
+  margin: 0 !important;
+  display: inline-flex;
+  line-height: 1;
+  color: var(--text-muted-color);
+  z-index: 2;
+}
+
+/* 原图钉字形与文字都关掉 */
+#post-list article .pin > i,
+#post-list article .pin > span { display: none; }
+
+/* 书签 */
+#post-list article .pin::before {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  content: "\f02e";
+  font-size: 16px;
+  line-height: 16px;
+  display: block;
+  transform: scaleX(-1);
+}
+
+/* 深色下实心书签色块更重，压一档透明度 */
+html[data-mode="dark"] #post-list article .pin::before { opacity: .85; }
+
+@media (max-width: 767px) {
+  #post-list article .pin { left: 16px; }
+}
+
+/* ================================================================
+   阅读进度条（毛线球 + 追球猫）+ 侧栏猫
+   粘贴位置：assets/css/jekyll-theme-chirpy.scss 最末尾
+   ================================================================ */
+
+/* ================================================================
+   阅读进度条 · 滚毛线球（线条版）
+
+   粘贴位置：assets/css/jekyll-theme-chirpy.scss 最末尾。
+   这是接在原有 #read-progress 规则后面的追加样式，不替换原规则。
+
+   线的部分沿用原来的 #read-progress 元素，但改成 SVG 微起伏线：
+     1px 描边压在原 #topbar-wrapper 的 border-bottom 那行上，
+     起伏 ±1.2px、波长 27~68px 两根正弦叠加（脚本画 path，clip 控制长度），
+     颜色 #000 / 深色 #e8e8e8，与原进度线一致。
+   球的部分是本段新增的 #read-yarn：
+     11×11 的内联 SVG 线团（旧版 22px 的一半），单笔连续绕出来的。
+     bottom:-1px 让球底压进进度线那一行；脚本按球心处的起伏值给球加
+     同样的上下位移，球顺着线滚、不悬空。
+
+   注意：CSS 注释不能嵌套。
+   ================================================================ */
+
+/* ---- 进度线：清掉原纯色直条，改由 SVG path 画微起伏线 ---- */
+#read-progress {
+  height: 5px;               /* 起伏带高度：中心 ±2.5px */
+  bottom: -3px;              /* 中心线（本地 y=2.5）= 原 1px 进度线/顶栏 border 那行（79.5） */
+  background: none;          /* 盖掉原规则的黑底色 */
+  transform: none;           /* 盖掉原 scaleX(0)，长度由 clip 控制 */
+  transform-origin: 0 50%;
+  overflow: visible;
+  will-change: auto;
+}
+
+[data-mode="dark"] #read-progress,
+[data-bs-theme="dark"] #read-progress {
+  background: none;
+}
+
+#read-progress svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#read-progress path {
+  fill: none;
+  stroke: #000;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-mode="dark"] #read-progress path,
+[data-bs-theme="dark"] #read-progress path {
+  stroke: #e8e8e8;
+}
+
+#read-yarn {
+  position: absolute;
+  left: 0;
+  bottom: -1px;              /* 球底压进进度线所在的 1px 行，转动时不露缝 */
+  width: 11px;               /* 球径；改这里要同时改脚本里的 BALL */
+  height: 11px;
+  line-height: 0;
+  color: #000;               /* 亮色模式下与线同色 */
+  pointer-events: none;
+  z-index: 4;                /* 压在 #read-progress（z-index: 3）上面 */
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+
+#read-yarn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-mode="dark"] #read-yarn,
+[data-bs-theme="dark"] #read-yarn {
+  color: #fff;
+}
+
+/* 系统开了“减弱动态效果”时只保留线，不显示球 */
+@media (prefers-reduced-motion: reduce) {
+  #read-yarn { display: none !important; }
+}
+
+/* ================================================================
+   阅读进度条 + 滚毛线球 + 追球猫（原型追加样式）
+   前置：final/read-yarn.css 的 #read-progress / #read-yarn 规则
+   ================================================================ */
+
+#read-cat {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 30px;
+  height: 17px;
+  pointer-events: none;
+  z-index: 5;                /* 扑过球时从球上方越过 */
+  will-change: transform;
+  --cat-body: #1c1c1e;
+  --cat-far: #2b2b30;
+  --cat-eye: #ffffff;
+  --cat-whisk: #1c1c1e;
+}
+
+#read-cat .cat-flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+}
+
+#read-cat .cat-art { display: block; }
+#read-cat .c-body { fill: var(--cat-body); }
+#read-cat .c-far { fill: var(--cat-far); }
+#read-cat .c-eye { fill: var(--cat-eye); }
+#read-cat .s-body { stroke: var(--cat-body); }
+#read-cat .s-far { stroke: var(--cat-far); }
+#read-cat .s-whisk { stroke: var(--cat-whisk); }
+
+/* 骨架（走/跑/跳）：铺满 30x17 */
+#read-cat .cat-art-move { width: 100%; height: 100%; }
+
+/* 蹲坐形：同一套黑团子 + 大白眼，22x19.8，脚底同样落在进度线上 */
+#read-cat .cat-art-sit {
+  position: absolute;
+  left: 8px;
+  bottom: 0;
+  width: 22px;
+  height: 19.8px;
+  display: none;
+}
+
+#read-cat.is-sit .cat-art-move { display: none; }
+#read-cat.is-sit .cat-art-sit { display: block; }
+
+/* 蹲坐时尾巴轻轻摆 */
+#read-cat .sit-tail {
+  transform-box: view-box;
+  transform-origin: 12.5px 32.6px;
+  animation: read-cat-tail 2.6s ease-in-out infinite;
+}
+
+@keyframes read-cat-tail {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+/* 暗色下整体当墨迹翻白（和球、线、字一致） */
+[data-mode="dark"] #read-cat,
+[data-bs-theme="dark"] #read-cat {
+  filter: brightness(0) invert(1);
+}
+
+/* 系统开了“减弱动态效果”时猫也一起收起，只留线 */
+@media (prefers-reduced-motion: reduce) {
+  #read-cat { display: none !important; }
+}
+
+/* ================================================================
+   侧栏追球猫（原型样式）
+   图片：scene.png（球+线）/ torso.png / head.png / paw.png / eye-l.png / eye-r.png
+         lift/lift-match.png（拎姿整图）
+   画布 2060x540，下面 780px 留给拽起时垂下来的身体
+   ================================================================ */
+
+/* 画布外框：只负责定位和缩放，本身不接收指针 */
+.sb-cat {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 2060px;
+  height: 1320px;
+  transform-origin: 0 0;
+  z-index: 1020;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 被拎起来时整只猫绕后颈摆。后颈在画布里的位置由脚本算好写进 CSS 变量 */
+.sb-cat-rot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2060px;
+  height: 1320px;
+  transform-origin: 966.7px 102.2px;
+  will-change: transform;
+}
+
+.sb-cat-rig {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2060px;
+  height: 1320px;
+  overflow: visible;
+  pointer-events: none;
+}
+.sb-cat-rig path,
+.sb-cat-rig circle { fill: #262626; }
+
+/* 趴姿整组：切换姿态时整体淡出 */
+.sb-rest {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2060px;
+  height: 1320px;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.sb-cat-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2060px;
+  height: 540px;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* 拎姿整图：位置和尺寸由脚本按头高对齐后写入内联样式 */
+.sb-cat-lift {
+  position: absolute;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* 眼睛：趴姿的半眯眼 */
+.sb-eye {
+  position: absolute;
+  pointer-events: none;
+}
+.sb-eye img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+}
+
+/* 眼睑：从上往下盖，盖满就是闭眼。周围本来就是毛色，所以一块纯色就够 */
+.sb-lid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0;
+  background: #262626;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+/* 抓取区：猫身的可见范围。趴姿 / 拎姿各一块，脚本按当前姿态决定谁接收指针 */
+.sb-cat-hit {
+  position: absolute;
+  pointer-events: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.sb-cat.is-grab .sb-cat-hit { cursor: grabbing; }
+
+/* ---------- 头像位：换成球 + 线 + 地面线 ---------- */
+#sidebar #avatar {
+  display: block;
+  width: 240px;
+  height: 62.9px;
+  margin: 0 0 0 -30px;
+  border-radius: 0 !important;   /* Bootstrap .rounded-circle 带 !important，不加会被椭圆裁切 */
+  box-shadow: none;              /* 主题给头像的 2px 白环 */
+  overflow: visible;
+  background: url("/website/assets/img/sidebar-cat/scene.webp") no-repeat left center / 100% 100%;
+
+  /* 球和猫一起出现：球是 CSS 背景图，不在猫的 DOM 里，脚本的「整体出现」门槛管不到它。
+     所以这里默认压成透明，等脚本确认球也解码完了，加 .is-on 一起淡入。
+     纯 CSS 兜底：脚本彻底没加载（404 / 被拦）时，10 秒后自己显示出来，
+     不能因为等脚本把球永久藏掉。10 秒 > 脚本自己的 8 秒兜底，正常情况走不到。 */
+  opacity: 0;
+  animation: sb-scene-fallback 0s linear 10s forwards;
+}
+
+#sidebar #avatar.is-on {
+  opacity: 1;
+  animation: none;
+  transition: opacity .3s ease;
+}
+
+@keyframes sb-scene-fallback {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar #avatar.is-on { transition: none; }
+}
+
+#sidebar #avatar img { display: none; }
+
+#sidebar .site-title { margin-top: 22px; }
+
+@media (min-width: 1650px) {
+  #sidebar #avatar { width: 280px; height: 73.4px; margin-left: -46px; }
+}
+
+/* ================================================================
+   深色模式：猫和球整组反色
+
+   浅色下猫毛是 #262626、球和线是 #000；深色侧栏实测 rgb(30,30,30)，
+   两者压在一起几乎看不见。整组 filter: invert(1) 翻白即可 ——
+   猫毛 → #d9d9d9、球和线 → #fff，落在深色底上。
+
+   眼睛跟着一起反：眼白变黑、瞳孔变浅，读起来是「浅猫深眼」，不用单独处理。
+
+   invert 只改 RGB 不改 alpha：猫画布和抓取区的透明部分反完仍是透明，
+   不会多出一块底色。
+
+   判据写三份，和主题自己的深色规则对齐：
+     · html[data-mode="dark"]          手动选深色
+     · html[data-bs-theme="dark"]      主题脚本总会设这一位（手动或跟随系统都算）
+     · html:not([data-mode]) + 系统深色  脚本没跑到时的兜底
+   ================================================================ */
+
+html[data-mode="dark"] .sb-cat,
+html[data-bs-theme="dark"] .sb-cat,
+html[data-mode="dark"] #sidebar #avatar,
+html[data-bs-theme="dark"] #sidebar #avatar {
+  filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode]) .sb-cat,
+  html:not([data-mode]) #sidebar #avatar {
+    filter: invert(1);
+  }
+}
