@@ -160,6 +160,7 @@ var SB_CAT = (function () {
     var sidebar = document.getElementById('sidebar');
     var avatar = document.getElementById('avatar');
     var A = {
+      scene: '/website/assets/img/sidebar-cat/scene.webp',
       torso: '/website/assets/img/sidebar-cat/torso.webp',
       head: '/website/assets/img/sidebar-cat/head.webp',
       paw: '/website/assets/img/sidebar-cat/paw.webp',
@@ -172,6 +173,9 @@ var SB_CAT = (function () {
     var cat = document.createElement('div');
     cat.className = 'sb-cat';
     cat.setAttribute('aria-hidden', 'true');
+    /* 整体出现：猫的 DOM 是一创建就挂上去的，图层要等下载。
+       所以这里立刻压成透明 —— 不然「先到的那几张」会单独闪出来。 */
+    cat.style.opacity = '0';
     var rot = document.createElement('div');
     rot.className = 'sb-cat-rot';
     cat.appendChild(rot);
@@ -206,6 +210,7 @@ var SB_CAT = (function () {
     rest.appendChild(head);
 
     var eyes = {};
+    var restLayers = [torso, paw, head];
     ['l', 'r'].forEach(function (k) {
       var E = EYES[k];
       var w = document.createElement('div');
@@ -222,6 +227,7 @@ var SB_CAT = (function () {
       w.appendChild(im); w.appendChild(lid);
       rest.appendChild(w);
       eyes[k] = { w: w, lid: lid };
+      restLayers.push(im);
     });
 
     /* ---------- 拎姿 ---------- */
@@ -250,6 +256,60 @@ var SB_CAT = (function () {
     var hitLift = hit('sb-hit-lift', BOX_LIFT);
 
     document.body.appendChild(cat);
+
+    /* ---------- 整体出现 ----------
+       趴姿是 5 张独立文件，浏览器谁先解码完谁先显示；尾巴还是脚本画的 SVG（零延迟），
+       必然第一个到。实测（人为给每张图加不同延迟模拟慢网）会出现
+       「只有尾巴和躯干、头和眼睛还没到」的半只猫，持续 2.3 秒 ——
+       猫被拆成几块陆续冒出来，看着很怪。
+
+       毛线球也在这个门槛里：它是 #avatar 的 CSS 背景图，不在猫的 DOM 里，
+       上面的门槛管不到它，会出现「猫出来了、球还没到」或者反过来。
+       所以球也要一起等、一起淡入（#avatar 默认由 CSS 压成透明，见 append 样式）。
+
+       改成：5 张 + 球全部 decode() 完成后，整只一起淡入。
+       · 用 decode() 不用 load：load 只保证下载完，解码可能还没做，首帧仍可能画不出来
+       · 拎姿图不参与门槛 —— 它只在拽起时用，不该拖慢趴姿出现；
+         但没就绪之前不让抓，否则拽起来是空的
+       · 失败或超时就放行：不能因为一张图 404 让猫永远不显示 */
+    var revealed = false, liftReady = false;
+
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calm) cat.style.transition = 'opacity .3s ease';
+      cat.style.opacity = '1';
+      /* 球和猫同一帧开始淡入。过渡写在 CSS 里，这里只切 class */
+      avatar.classList.add('is-on');
+    }
+
+    function whenDecoded(img) {
+      return new Promise(function (res) {
+        if (img.decode) { img.decode().then(res, res); return; }
+        if (img.complete) { res(); return; }
+        img.addEventListener('load', function () { res(); });
+        img.addEventListener('error', function () { res(); });
+      });
+    }
+
+    /* 球的地址从 #avatar 的计算样式里读，不另写一份 ——
+       免得以后改 CSS 换了文件名，JS 这边还在等一张不存在的图。 */
+    var sceneSrc = A.scene;
+    try {
+      var bg = window.getComputedStyle(avatar).backgroundImage || '';
+      var m = bg.match(/url\(["']?([^"')]+)["']?\)/);
+      if (m && m[1]) sceneSrc = m[1];
+    } catch (err) {}
+    var scene = document.createElement('img');
+    scene.src = sceneSrc;
+
+    Promise.all(restLayers.concat([scene]).map(whenDecoded)).then(reveal);
+    /* 兜底：某张图卡住不返回时最多等 8 秒。
+       不能设太短 —— 4G 限速下全部图层实测要 4.1 秒，4 秒兜底会在慢网上重新放出半只猫。
+       8 秒只在「真的坏了」时才会触发，正常网络不会走到。 */
+    setTimeout(reveal, 8000);
+    whenDecoded(lift).then(function () { liftReady = true; });
 
     /* ---------- 状态 ---------- */
     var st = {
@@ -432,6 +492,9 @@ var SB_CAT = (function () {
     /* ---------- 拖拽 ---------- */
     function down(e) {
       if (e.button !== undefined && e.button !== 0) return;
+      /* 两道门槛：猫还没整体显示出来时不能抓（否则是抓一只看不见的猫）；
+         拎姿图还没解码完也不能抓（否则交叉淡化到一张空白图，猫凭空消失） */
+      if (!revealed || !liftReady) return;
       st.grab = true;
       st.pid = e.pointerId;
       st.px = e.clientX; st.py = e.clientY;
